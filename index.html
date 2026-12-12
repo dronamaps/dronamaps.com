@@ -83,7 +83,7 @@
       font-size: 14px;
       font-weight: 500;
     }
-    #app header .demo:hover, .switcher button:hover { background: #ffffff24; }
+    #app header .demo:hover { background: #ffffff24; }
     #app .home-header {
       position: absolute;
       width: 100%;
@@ -102,39 +102,84 @@
     .landing { background: var(--paper); color: var(--ink); }
     .landing svg, .demo svg { width: 19px; height: 19px; }
     .panorama {
-      isolation: isolate;
       position: relative;
+      isolation: isolate;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-height: clamp(640px, 81svh, 980px);
-      padding: 142px var(--gutter) 130px;
-      background: #090b10;
+      min-height: clamp(660px, 90svh, 960px);
+      padding: 124px var(--gutter) 96px;
+      background: radial-gradient(ellipse at 72% 56%, #102a3b, #08101a 47%, #080b11 80%);
       color: white;
     }
-    .landscape, .panorama::before {
+    .panorama::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(90deg, #080b11 3%, #080b11f2 23%, #080b118f 42%, transparent 64%),
+                  linear-gradient(0deg, #080b11 0%, transparent 23%, transparent 85%, #080b11ad);
+      pointer-events: none;
+    }
+    .intro { position: relative; z-index: 2; align-self: flex-start; pointer-events: none; }
+    .intro :is(a, button) { pointer-events: auto; }
+    .cloud-viewer { position: absolute; inset: 0; }
+    .cloud-viewer canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      z-index: -2;
+      touch-action: pan-y pinch-zoom;
+      cursor: crosshair;
     }
-    .panorama::before {
-      content: "";
-      z-index: -1;
-      background: linear-gradient(90deg, #040c1db8, #08183460 45%, transparent 80%),
-                  linear-gradient(#060b1599, transparent 30%, transparent 65%, #060c18c4);
+    .cloud-viewer canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+    .cloud-status {
+      position: absolute;
+      z-index: 2;
+      right: var(--gutter);
+      bottom: 96px;
+      color: #b4c0d3;
+      font-size: 14px;
+      pointer-events: none;
+    }
+    .cloud-touch-hint { display: none; }
+    .cloud-controls:not([hidden]) {
+      position: absolute;
+      z-index: 3;
+      right: var(--gutter);
+      bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 12px 18px;
+      color: #adbed0;
+      font: 11px/1.5 'JetBrains Mono', monospace;
+    }
+    .cloud-controls button {
+      min-height: 36px;
+      padding: 0 12px;
+      border: 1px solid #8fc2ff59;
+      border-radius: 20px;
+      color: #e3f0ff;
+      background: #0b1623;
+    }
+    .cloud-controls button:hover { background: #152c43; }
+    .cloud-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (hover: none) {
+      .cloud-pointer-hint { display: none; }
+      .cloud-touch-hint { display: inline; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cloud-hover-hint, .cloud-controls button { display: none; }
     }
     .intro h1 {
-      font-size: clamp(54px, 5.8vw, 96px);
-      font-weight: 500;
-      line-height: 1.055;
+      font-size: clamp(48px, 5.75vw, 96px);
+      font-weight: 600;
+      line-height: .99;
       letter-spacing: -.065em;
     }
     .intro h1 span { color: var(--accent); }
     .intro p { max-width: 495px; margin: 26px 0 34px; color: #f3f6ff; font-size: 18px; line-height: 1.6; }
-    .actions, .actions a, .pill, .scene-bar, .switcher, .scene-link, .text-link {
+    .actions, .actions a, .pill, .text-link {
       display: flex;
       align-items: center;
       gap: 12px;
@@ -144,15 +189,9 @@
     .actions { gap: 30px; flex-wrap: wrap; }
     .pill { padding: 16px 24px; background: var(--primary); border-radius: 32px; color: white; gap: 20px; }
     .pill:hover { background: var(--primary-hover); }
-    .play, .switcher button { display: grid; place-items: center; border-radius: 50%; border: 1px solid #ffffff87; width: 42px; height: 42px; }
-    .play { width: 35px; height: 35px; }
+    .play { display: grid; place-items: center; border-radius: 50%; border: 1px solid #ffffff87; width: 35px; height: 35px; }
     .play svg { width: 13px; fill: currentColor; }
-    .scene-bar { position: absolute; inset: auto var(--gutter) 36px; justify-content: space-between; }
-    .switcher { font: 12px 'JetBrains Mono', monospace; gap: 10px; color: #ffffffbe; }
-    .switcher button, #scene-count { color: white; }
-    #scene-count { margin-left: 12px; }
-    .rule { width: 62px; height: 1px; background: #ffffff80; }
-    .scene-link:hover, .actions a:hover { color: var(--accent); }
+    .actions a:hover { color: var(--accent); }
     .numbers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 48px var(--gutter); background: var(--panel); }
     .numbers div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 9px; }
     .numbers div + div { padding-left: 1.4vw; border-left: 1px solid #2a303b; }
@@ -176,7 +215,7 @@
       #app .brand { font-size: 20px; }
       .brand img { width: 30px; height: 30px; }
       #app header .demo { padding: 9px 13px; font-size: 12px; }
-      .demo svg, .rule { display: none; }
+      .demo svg { display: none; }
       .feature { padding-block: 60px; }
       .feature { grid-template-columns: 1fr; }
       .numbers { grid-template-columns: 1fr 1fr; gap: 28px 15px; padding-block: 32px; }
@@ -184,17 +223,24 @@
       .numbers div:nth-child(4) { order: 1; grid-column: 1 / -1; }
       .numbers dt { font-size: 12px; }
       .numbers dd { font-size: clamp(26px, 6.8vw, 36px); }
-          .landscape { object-position: 67% center; }
-      .panorama::before { background-color: #07132944; }
-      .panorama { min-height: max(600px, 78svh); padding-block: 120px; }
-      .intro h1 { font-size: 9.6vw; }
+      .panorama {
+        --cloud-height: clamp(330px, 77vw, 485px);
+        min-height: 0;
+        padding-block: 112px calc(var(--cloud-height) + 38px);
+        background: radial-gradient(ellipse at 50% 75%, #112d41, #080b11 67%);
+      }
+      .panorama::after {
+        background: linear-gradient(0deg, #080b11 0%, transparent 20%),
+                    linear-gradient(180deg, #080b1130 40%, transparent 63%);
+      }
+      .cloud-viewer canvas { inset: auto 0 42px; height: var(--cloud-height); }
+      .cloud-controls:not([hidden]) { right: var(--gutter); left: var(--gutter); bottom: 19px; flex-wrap: wrap; }
+      .cloud-controls button { margin-left: auto; }
+      .intro h1 { font-size: clamp(34px, 9.6vw, 63px); }
       .intro p { font-size: 16px; margin: 22px 0 30px; }
       .actions { gap: 18px; }
-      .actions a, .pill, .scene-link { font-size: 13px; gap: 8px; }
+      .actions a, .pill { font-size: 13px; gap: 8px; }
       .pill { padding: 14px 17px; }
-      .scene-bar { bottom: 28px; }
-      .switcher { font-size: 0; gap: 8px; }
-      .switcher button { width: 38px; height: 38px; }
     }
     @media (max-width: 380px) {
       #app header .demo { display: none; }
@@ -204,6 +250,7 @@
   </style>
   <link rel="icon" href="images/dronamaps.png">
   <link rel="stylesheet" href="pages.css">
+  <script src="point-cloud.js" defer></script>
 </head>
 <body class="min-h-screen bg-[#0D0F12] text-white font-sans antialiased flex flex-col selection:bg-[#155ae5] selection:text-white">
   <div id="app" class="min-h-screen flex flex-col"></div>
@@ -1154,23 +1201,6 @@
       `;
     }
 
-    const landscapes = [
-      { id: 'cap-highways', image: 'highways', title: 'Highways & roads', alt: 'A divided highway winding through forested hills' },
-      { id: 'cap-mining', image: 'mining', title: 'Mining', alt: 'Terraced benches and haul roads in an open pit mine' },
-      { id: 'cap-urban', image: 'urban', title: 'Urban mapping', alt: 'City blocks and intersecting roads seen from above' },
-    ];
-    let sceneIndex = 0;
-
-    function changeScene(step) {
-      sceneIndex = (sceneIndex + step + landscapes.length) % landscapes.length;
-      const scene = landscapes[sceneIndex];
-      document.querySelectorAll('.landscape').forEach((image, index) => {
-        image.hidden = index !== sceneIndex;
-      });
-      document.getElementById('scene-name').textContent = scene.title;
-      document.getElementById('scene-count').textContent = String(sceneIndex + 1).padStart(2, '0');
-    }
-
     function renderHomePage() {
       const problemCards = [
         {
@@ -1202,14 +1232,9 @@
       ];
       return `
         <div class="landing">
-          <section class="panorama" aria-label="Explore industries">
-            ${landscapes.map((scene, index) => `
-              <img class="landscape"
-                src="images/${scene.image}.webp" alt="${scene.alt}"
-                ${index === sceneIndex ? 'fetchpriority="high"' : 'hidden loading="lazy"'} />
-            `).join('')}
+          <section class="panorama" aria-labelledby="home-title">
             <div class="intro">
-              <h1>Spatial intelligence<br>for infrastructure<span>.</span></h1>
+              <h1 id="home-title">Spatial intelligence<br>for infrastructure<span>.</span></h1>
               <p>DronaMaps turns drone imagery into precise 3D maps, helping teams inspect assets and track change over time.</p>
               <div class="actions">
                 <button class="pill" onclick="navigate('dams')">Explore DAMS <i data-lucide="arrow-right"></i></button>
@@ -1218,16 +1243,17 @@
                 </a>
               </div>
             </div>
-            <div class="scene-bar">
-              <div class="switcher">
-                <button aria-label="Previous landscape" onclick="changeScene(-1)"><i data-lucide="arrow-left"></i></button>
-                <button aria-label="Next landscape" onclick="changeScene(1)"><i data-lucide="arrow-right"></i></button>
-                <span id="scene-count">0${sceneIndex + 1}</span><span class="rule"></span>03
+            <div class="cloud-viewer">
+              <canvas aria-label="3D point cloud of a simulated mountain highway" aria-describedby="cloud-instructions"></canvas>
+              <p class="cloud-status" role="status" hidden></p>
+              <div class="cloud-controls" hidden>
+                <span>Simulated terrain</span>
+                <span id="cloud-instructions">
+                  <span class="cloud-pointer-hint"><span class="cloud-hover-hint">Move to orbit / </span>Arrow keys</span>
+                  <span class="cloud-touch-hint">Drag to rotate</span>
+                </span>
+                <button type="button" data-cloud-motion>Pause motion</button>
               </div>
-              <button class="scene-link" onclick="navigate(landscapes[sceneIndex].id)">
-                <span id="scene-name" aria-live="polite">${landscapes[sceneIndex].title}</span>
-                <i data-lucide="arrow-up-right"></i>
-              </button>
             </div>
           </section>
           <dl class="numbers">
@@ -3325,9 +3351,12 @@
       }
     }
 
+    let disposePointCloud;
+
     function renderApp() {
       const isCapabilityActive = state.currentPage.startsWith('cap-');
       const appEl = document.getElementById('app');
+      disposePointCloud?.();
 
       appEl.innerHTML = `
         <!-- STICKY TOP NAVBAR -->
@@ -3679,6 +3708,8 @@
           </div>
         </footer>
       `;
+
+      disposePointCloud = window.mountPointCloud?.(appEl.querySelector('.cloud-viewer'));
 
       try {
         if (window.lucide && typeof window.lucide.createIcons === 'function') {

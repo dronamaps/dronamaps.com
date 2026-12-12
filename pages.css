@@ -11,7 +11,7 @@
   --paper: #0d0f12;
   --line: #2a303b;
 }
-.landscape, .scene-image { filter: saturate(.78); }
+.scene-image { filter: saturate(.78); }
 .site-mark { filter: invert(1); border-radius: 5px; object-fit: contain; background: white; }
 .wordmark { color: white; font-size: 23px; font-weight: 600; letter-spacing: -.055em; }
 #app header:not(.home-header), .jobs header, body footer { background: #090b10; }
