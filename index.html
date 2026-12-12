@@ -64,11 +64,148 @@
       border-radius: 4px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #4F46E5;
+      background: #155ae5;
+    }
+    /* Homepage */
+    #app {
+      --gutter: max(6vw, (100vw - 1400px) / 2);
+    }
+    #app header > div:first-child { max-width: none; padding-inline: var(--gutter); }
+    #app header > div:first-child > div { height: 84px; }
+    #app .brand { font-size: 23px; font-weight: 600; letter-spacing: -.055em; }
+    #app header .demo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #ffffff8c;
+      border-radius: 30px;
+      padding: 11px 19px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    #app header .demo:hover, .switcher button:hover { background: #ffffff24; }
+    #app .home-header {
+      position: absolute;
+      width: 100%;
+      background: transparent;
+      backdrop-filter: none;
+      border-color: #ffffff30;
+    }
+    #app header nav > button, #app header #capDropdownContainer > button {
+      color: #fff;
+      font-weight: 500;
+      padding-inline: clamp(8px, 1vw, 20px);
+      background: transparent;
+    }
+    #app header nav > button:hover, #app header #capDropdownContainer > button:hover { color: var(--accent); }
+    #app header nav > button[aria-current="page"] { color: var(--accent); }
+    .landing { background: var(--paper); color: var(--ink); }
+    .landing svg, .demo svg { width: 19px; height: 19px; }
+    .panorama {
+      isolation: isolate;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: clamp(640px, 81svh, 980px);
+      padding: 142px var(--gutter) 130px;
+      background: #090b10;
+      color: white;
+    }
+    .landscape, .panorama::before {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+    .panorama::before {
+      content: "";
+      z-index: -1;
+      background: linear-gradient(90deg, #040c1db8, #08183460 45%, transparent 80%),
+                  linear-gradient(#060b1599, transparent 30%, transparent 65%, #060c18c4);
+    }
+    .intro h1 {
+      font-size: clamp(54px, 5.8vw, 96px);
+      font-weight: 500;
+      line-height: 1.055;
+      letter-spacing: -.065em;
+    }
+    .intro h1 span { color: var(--accent); }
+    .intro p { max-width: 495px; margin: 26px 0 34px; color: #f3f6ff; font-size: 18px; line-height: 1.6; }
+    .actions, .actions a, .pill, .scene-bar, .switcher, .scene-link, .text-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .actions { gap: 30px; flex-wrap: wrap; }
+    .pill { padding: 16px 24px; background: var(--primary); border-radius: 32px; color: white; gap: 20px; }
+    .pill:hover { background: var(--primary-hover); }
+    .play, .switcher button { display: grid; place-items: center; border-radius: 50%; border: 1px solid #ffffff87; width: 42px; height: 42px; }
+    .play { width: 35px; height: 35px; }
+    .play svg { width: 13px; fill: currentColor; }
+    .scene-bar { position: absolute; inset: auto var(--gutter) 36px; justify-content: space-between; }
+    .switcher { font: 12px 'JetBrains Mono', monospace; gap: 10px; color: #ffffffbe; }
+    .switcher button, #scene-count { color: white; }
+    #scene-count { margin-left: 12px; }
+    .rule { width: 62px; height: 1px; background: #ffffff80; }
+    .scene-link:hover, .actions a:hover { color: var(--accent); }
+    .numbers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 48px var(--gutter); background: var(--panel); }
+    .numbers div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 9px; }
+    .numbers div + div { padding-left: 1.4vw; border-left: 1px solid #2a303b; }
+    .numbers dd { font-size: clamp(24px, 2.4vw, 44px); line-height: 1.1; font-weight: 500; letter-spacing: -.06em; }
+    .numbers small { font-size: .55em; margin-left: 7px; letter-spacing: -.03em; }
+    .numbers dt { color: #b4c0d3; font-size: 14px; }
+    .feature { padding: 7vw var(--gutter); }
+    .feature { display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; gap: 7vw; }
+    .feature iframe, .video-preview { width: 100%; aspect-ratio: 16/9; background: #10151e; border-radius: 12px; }
+    .feature p { margin-bottom: 20px; color: #b4c0d3; line-height: 1.65; }
+    .landing h2 { font-size: clamp(34px, 3.6vw, 60px); letter-spacing: -.055em; font-weight: 500; line-height: 1.1; margin-bottom: 28px; }
+    .feature .overline { font: 12px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .08em; text-decoration: none; }
+    .text-link { padding: 8px 0; border-bottom: 1px solid; }
+    @media (max-width: 1120px) {
+      #app header > div:first-child { padding-inline: 3vw; }
+      #app header nav > button, #app header #capDropdownContainer > button { padding-inline: 7px; font-size: 13px; }
+    }
+    @media (max-width: 800px) {
+      #app header > div:first-child { padding-inline: var(--gutter); }
+      #app header > div:first-child > div { height: 72px; }
+      #app .brand { font-size: 20px; }
+      .brand img { width: 30px; height: 30px; }
+      #app header .demo { padding: 9px 13px; font-size: 12px; }
+      .demo svg, .rule { display: none; }
+      .feature { padding-block: 60px; }
+      .feature { grid-template-columns: 1fr; }
+      .numbers { grid-template-columns: 1fr 1fr; gap: 28px 15px; padding-block: 32px; }
+      .numbers div + div { border: none; padding: 0; }
+      .numbers div:nth-child(4) { order: 1; grid-column: 1 / -1; }
+      .numbers dt { font-size: 12px; }
+      .numbers dd { font-size: clamp(26px, 6.8vw, 36px); }
+          .landscape { object-position: 67% center; }
+      .panorama::before { background-color: #07132944; }
+      .panorama { min-height: max(600px, 78svh); padding-block: 120px; }
+      .intro h1 { font-size: 9.6vw; }
+      .intro p { font-size: 16px; margin: 22px 0 30px; }
+      .actions { gap: 18px; }
+      .actions a, .pill, .scene-link { font-size: 13px; gap: 8px; }
+      .pill { padding: 14px 17px; }
+      .scene-bar { bottom: 28px; }
+      .switcher { font-size: 0; gap: 8px; }
+      .switcher button { width: 38px; height: 38px; }
+    }
+    @media (max-width: 380px) {
+      #app header .demo { display: none; }
+      .actions { gap: 10px; }
+      .pill { padding-inline: 12px; }
     }
   </style>
+  <link rel="icon" href="images/dronamaps.png">
+  <link rel="stylesheet" href="pages.css">
 </head>
-<body class="min-h-screen bg-[#0D0F12] text-white font-sans antialiased flex flex-col selection:bg-[#4F46E5] selection:text-white">
+<body class="min-h-screen bg-[#0D0F12] text-white font-sans antialiased flex flex-col selection:bg-[#155ae5] selection:text-white">
   <div id="app" class="min-h-screen flex flex-col"></div>
 
   <script>
@@ -76,7 +213,7 @@
     // STATIC DATA DEFINITIONS (100% VERBATIM CONTENT + OFFICIAL 13 JD ROLES)
     // ============================================================================
 
-    const CAREERS_PORTAL_URL = 'https://dronamaps.com/careers.html';
+    const CAREERS_PORTAL_URL = 'careers.html';
 
     const CAPABILITIES_MENU = [
       {
@@ -198,27 +335,6 @@
             ],
           },
         ],
-        mockup: {
-          title: 'DAMS | Under Construction Suite (NH-154)',
-          assetLabel: 'DAMS Under-Construction 2D Orthomosaic & Bridge Progress View',
-          resolution: '1.8 cm/pixel',
-          coordinates: '22.9384° N, 86.0503° E',
-          metrics: [
-            { label: 'Cum. Physical Progress', value: '98.21%' },
-            { label: 'Analyzed Length', value: '8.33 km' },
-            { label: 'Culverts Completed', value: '50 / 50' },
-            { label: 'Minor Bridges', value: '4 Done / 1 Active' },
-          ],
-          layers: [
-            'Wearing Course',
-            'Base Course',
-            'Earth Work',
-            'Major/Minor Bridges',
-            'Culverts & VUPs',
-            'ROW Boundary',
-            'Encroachments',
-          ],
-        },
       },
       {
         id: 'om',
@@ -257,27 +373,6 @@
             ],
           },
         ],
-        mockup: {
-          title: 'DAMS | Operations & Maintenance Suite (NH-33)',
-          assetLabel: 'DAMS O&M Pothole, Raveling & Encroachment Detection View',
-          resolution: '1.8 cm/pixel',
-          coordinates: '22.9384° N, 86.0503° E',
-          metrics: [
-            { label: 'Total Defects', value: '138 Flagged' },
-            { label: 'Encroachments', value: '77 (54 Temp / 23 Perm)' },
-            { label: 'Unauth. Median Openings', value: '3 Detected' },
-            { label: 'Affected RHS Length', value: '4.85 km' },
-          ],
-          layers: [
-            'Potholes (GeoRCNN)',
-            'Cracks & Raveling',
-            'Edge Drops',
-            'Rain-Cut Embankments',
-            'Median Openings',
-            'Encroachments',
-            'Center Line & Chainage',
-          ],
-        },
       },
       {
         id: 'rs',
@@ -315,26 +410,6 @@
             ],
           },
         ],
-        mockup: {
-          title: 'DAMS | Road Safety Audit Suite',
-          assetLabel: 'DAMS Road Safety Blackspot, Crash Barrier & Geometry Audit View',
-          resolution: '1.8 cm/pixel',
-          coordinates: '22.9384° N, 86.0503° E',
-          metrics: [
-            { label: 'Missing Lane Marking', value: '16,225 m' },
-            { label: 'Missing Edge Marking', value: '12,035 m' },
-            { label: 'Cross-Roads Audited', value: '20 Junctions' },
-            { label: 'Risk Classification', value: 'High / Med Zones' },
-          ],
-          layers: [
-            'Crash Barriers',
-            'Lane & Edge Markings',
-            'Chevron/Arrow Markings',
-            'Blackspot Stretches',
-            'Junction Elevation',
-            'Service Road Access',
-          ],
-        },
       },
       {
         id: 'pl',
@@ -369,25 +444,6 @@
             ],
           },
         ],
-        mockup: {
-          title: 'DAMS | Plantation Asset Tracking Suite',
-          assetLabel: 'DAMS Median & Avenue Tree Canopy + VARI Health Overlay',
-          resolution: '1.8 cm/pixel',
-          coordinates: '22.9384° N, 86.0503° E',
-          metrics: [
-            { label: 'Health Metric', value: 'VARI Index' },
-            { label: 'Elevation Model', value: 'DSM Canopy Delta' },
-            { label: 'Gap Detection', value: 'Probable Tree Count' },
-            { label: 'ESG Output', value: 'Carbon Sequestered' },
-          ],
-          layers: [
-            'Median Trees',
-            'Avenue Trees (LHS/RHS)',
-            'VARI Health Heatmap',
-            'Canopy DSM Elevation',
-            'Unplanted Gap Polygons',
-          ],
-        },
       },
     ];
 
@@ -426,7 +482,7 @@
 
     const CAPABILITY_DETAILS = {
       'cap-highways': {
-        eyebrow: 'Capability 01 • Corridor-Scale Infrastructure',
+        eyebrow: 'Corridor-Scale Infrastructure',
         title: 'Highways & Roads',
         subtitle:
           'Corridor-scale 3D mapping and recurring monthly analytics across National Highways, Expressways, State Highways, District Roads, Rural Link Roads (PMGSY), and Strategic/Border Roads.',
@@ -467,29 +523,15 @@
               '65,000 km of rural link roads digitized with field workforce coordination and multi-tier approval workflows.',
           },
         ],
-        mockup: {
-          title: 'Highways & Roads | Corridor Telemetry Dashboard',
-          assetLabel: 'National Highway 3D Orthomosaic & Chainage Defect Map',
-          resolution: '1–3 cm/pixel',
-          coordinates: '22.9384° N, 86.0503° E',
-          metrics: [
-            { label: 'Monthly Scans', value: '25,000+ km' },
-            { label: 'Potholes Inspected (PRMS)', value: '33,400' },
-            { label: 'Volumetric Estimate', value: '18,090 m³' },
-            { label: 'Rural Link Roads', value: '65,000 km' },
-          ],
-          layers: [
-            'Potholes & Cracks',
-            'Bitumen / PCC Surface',
-            'Crash Barriers',
-            'Longitudinal Elevation',
-            'Encroachments',
-            'Median Plantations',
-          ],
-        },
+        metrics: [
+          { label: 'Monthly Scans', value: '25,000+ km' },
+          { label: 'Potholes Inspected (PRMS)', value: '33,400' },
+          { label: 'Volumetric Estimate', value: '18,090 m³' },
+          { label: 'Rural Link Roads', value: '65,000 km' },
+        ],
       },
       'cap-urban': {
-        eyebrow: 'Capability 02 • Smart Cities & ULBs',
+        eyebrow: 'Smart Cities & ULBs',
         title: 'Urban',
         subtitle:
           'Lightweight, browser-accessible city-scale 3D Digital Twins and Command & Control Centers for Smart Cities, Urban Local Bodies (ULBs), Municipal Corporations, and Development Authorities — without heavy, inaccessible LiDAR files.',
@@ -534,29 +576,15 @@
               'Smart City 14-feature digital twins (Sagar, Faridabad), BBMP Bangalore property survey, Jio Institute Karjat construction change tracking, and Haryana Educational Infrastructure Mapping.',
           },
         ],
-        mockup: {
-          title: 'Urban Command Center | Property Tax & Smart City Twin',
-          assetLabel: 'City-Scale 3D Building Footprints & Property Tax Compliance Map',
-          resolution: '1–5 cm/pixel',
-          coordinates: '31.5143° N, 75.9115° E',
-          metrics: [
-            { label: 'Properties Mapped', value: '61,075' },
-            { label: 'Proprietary Rights', value: '12,000 Approved' },
-            { label: 'Line Departments', value: '52 Integrated' },
-            { label: 'Asset ID Error Reduction', value: '-20% vs Satellite' },
-          ],
-          layers: [
-            'Building Footprints',
-            'Tax Paid / Unpaid Status',
-            'LULC Classification',
-            'Solid Waste Risk Zones',
-            'CCTV & Traffic IoT',
-            'Construction Change',
-          ],
-        },
+        metrics: [
+          { label: 'Properties Mapped', value: '61,075' },
+          { label: 'Proprietary Rights', value: '12,000 Approved' },
+          { label: 'Line Departments', value: '52 Integrated' },
+          { label: 'Asset ID Error Reduction', value: '-20% vs Satellite' },
+        ],
       },
       'cap-mining': {
-        eyebrow: 'Capability 03 • Volumetric Intelligence',
+        eyebrow: 'Volumetric Intelligence',
         title: 'Mining',
         subtitle:
           'Centimeter-accurate 3D volumetric analytics, multi-phase Cut & Fill tracking, and regulatory boundary compliance dashboards for open-pit mines and mineral stockpiles.',
@@ -587,25 +615,12 @@
               'Multi-pit fill tracking exceeding 6,053,440 m³ (Pit 1), 303,144 m³ (Pit 2), and 283,561 m³ (Pit 3), alongside stockpile cut analytics (427k+ m³) and sanctioned (34.36 Ha) vs. active (39.15 Ha) compliance monitoring.',
           },
         ],
-        mockup: {
-          title: 'Mining Analytics | Bakhrija Volumetric Dashboard',
-          assetLabel: 'Open-Pit 3D Cut & Fill Volumetric & Cross-Section Profile View',
-          resolution: '2.0 cm/pixel',
-          coordinates: '28.0812° N, 76.1240° E',
-          metrics: [
-            { label: 'Pit 1 Fill Volume', value: '6,053,440 m³' },
-            { label: 'Stockpile 1 Cut', value: '427,158 m³' },
-            { label: 'Sanctioned Area', value: '34.359 Ha' },
-            { label: 'Total Active Area', value: '39.154 Ha' },
-          ],
-          layers: [
-            'Pit 1/2/3 Fill Zones',
-            'Stockpile Cut Polygons',
-            'Sanctioned Lease Boundary',
-            'Cross-Section Profiles',
-            'Bench Elevation Model',
-          ],
-        },
+        metrics: [
+          { label: 'Pit 1 Fill Volume', value: '6,053,440 m³' },
+          { label: 'Stockpile 1 Cut', value: '427,158 m³' },
+          { label: 'Sanctioned Area', value: '34.359 Ha' },
+          { label: 'Total Active Area', value: '39.154 Ha' },
+        ],
         video: {
           embedUrl: 'https://www.youtube.com/embed/BoHxSpEPg4Y?rel=0&modestbranding=1&playsinline=1',
           watchUrl: 'https://youtu.be/BoHxSpEPg4Y',
@@ -614,7 +629,7 @@
         },
       },
       'cap-agriculture': {
-        eyebrow: 'Capability 04 • Precision Agri & Rural DSS',
+        eyebrow: 'Precision Agri & Rural DSS',
         title: 'Agriculture',
         subtitle:
           'Precision agriculture and rural ecosystem intelligence combining high-resolution drone orthomosaics, Digital Surface Models (DSM), VARI vegetation analytics, and state-wide Rural Governance Decision Support Systems.',
@@ -655,28 +670,15 @@
               'State-wide food & civil supply inventory dashboards (wheat, rice, milk, fuel) and VARI-based precision agriculture health analytics.',
           },
         ],
-        mockup: {
-          title: 'Agriculture & Rural DSS | Precision Health & Mandi Grid',
-          assetLabel: 'VARI Plant Health Index, Canopy Count & Rural Asset Map',
-          resolution: '1.5 cm/pixel',
-          coordinates: '16.1900° N, 80.0200° E',
-          metrics: [
-            { label: 'Health Index', value: 'VARI Spectral' },
-            { label: 'Mandis Mapped', value: '110 Locations' },
-            { label: 'AP Secretariats', value: '15,001 Active' },
-            { label: 'Service Requests', value: '1.92M+ SLA' },
-          ],
-          layers: [
-            'Plant Count Detection',
-            'VARI Vigor Heatmap',
-            'Pest / Stress Anomalies',
-            'Mandi Boundaries',
-            'Smart Village Assets',
-          ],
-        },
+        metrics: [
+          { label: 'Health Index', value: 'VARI Spectral' },
+          { label: 'Mandis Mapped', value: '110 Locations' },
+          { label: 'AP Secretariats', value: '15,001 Active' },
+          { label: 'Service Requests', value: '1.92M+ SLA' },
+        ],
       },
       'cap-disaster': {
-        eyebrow: 'Capability 05 • Preparedness, Flood & Health',
+        eyebrow: 'Preparedness, Flood & Health',
         title: 'Disaster Management',
         subtitle:
           'End-to-end disaster preparedness, centimeter-level flood simulation, rapid post-disaster damage assessment, public health outbreak tracking, and real-time emergency response coordination.',
@@ -721,29 +723,15 @@
               'Rapid aerial mapping, washout/damage assessment, and snow/flood change detection supporting National Disaster Response Force operations.',
           },
         ],
-        mockup: {
-          title: 'Disaster Command Center | Flood DEM & Response Map',
-          assetLabel: 'DEM/DSM Flood Simulation, Evacuation Routes & Vantage Points',
-          resolution: '1–5 cm/pixel',
-          coordinates: '26.7922° N, 82.1998° E',
-          metrics: [
-            { label: 'Max Ghat Depth', value: '26.46 m' },
-            { label: 'RRT Visits Tracked', value: '83,586' },
-            { label: 'Helpline Calls', value: '58,835' },
-            { label: 'Health Workers', value: '100,000+ ASHA/RRT' },
-          ],
-          layers: [
-            'DEM/DSM Flood Depth',
-            'Water-Logged Zones',
-            'Evacuation Routes (Width)',
-            'Rooftop Line-of-Sight',
-            'Hospitals & Helipads',
-            'Live Ambulance GPS',
-          ],
-        },
+        metrics: [
+          { label: 'Max Ghat Depth', value: '26.46 m' },
+          { label: 'RRT Visits Tracked', value: '83,586' },
+          { label: 'Helpline Calls', value: '58,835' },
+          { label: 'Health Workers', value: '100,000+ ASHA/RRT' },
+        ],
       },
       'cap-pipeline': {
-        eyebrow: 'Capability 06 • Water, Sewage & Power Networks',
+        eyebrow: 'Water, Sewage & Power Networks',
         title: 'Pipeline & Utilities',
         subtitle:
           'High-precision aerial surveying, road network extraction, and centimeter-accurate junction elevation profiling to plan, overlay, and monitor water, sewage, power, and municipal utility networks.',
@@ -784,25 +772,12 @@
               'Geotagged utility pole distribution (electric, light, dual poles), RWH pits, manhole leakage inspection, and drainage elevation modeling.',
           },
         ],
-        mockup: {
-          title: 'Pipeline & Utilities | Elevation & Network Planner',
-          assetLabel: 'Lucknow Pipeline Survey, Junction Elevation Profile & Utility Overlay',
-          resolution: '1.5 cm/pixel',
-          coordinates: '26.8950° N, 80.9310° E',
-          metrics: [
-            { label: 'Villages Mapped (MP-UP)', value: '81 Villages' },
-            { label: 'Elevation Range', value: '124.2 – 125.8 m' },
-            { label: 'Surface Breakdown', value: '90.7% Tile / 9.3% Paved' },
-            { label: 'Utility Poles AI', value: 'Electric / Light / Dual' },
-          ],
-          layers: [
-            'Water & Sewage CAD Overlay',
-            'Junction Elevation Nodes',
-            'Electric & Light Poles',
-            'Manhole Condition',
-            'RWH Pits & Drainage',
-          ],
-        },
+        metrics: [
+          { label: 'Villages Mapped (MP-UP)', value: '81 Villages' },
+          { label: 'Elevation Range', value: '124.2 – 125.8 m' },
+          { label: 'Surface Breakdown', value: '90.7% Tile / 9.3% Paved' },
+          { label: 'Utility Poles AI', value: 'Electric / Light / Dual' },
+        ],
       },
     };
 
@@ -1091,8 +1066,6 @@
       selectedDept: 'All',
       contactTab: 'sales',
       contactSubmitted: false,
-      mockupStates: {},
-      mockupRegistry: {},
     };
 
     let throughputChartInstance = null;
@@ -1102,59 +1075,69 @@
     // SHARED UI TEMPLATE HELPERS
     // ============================================================================
 
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
     function renderDronaMapsLogo(className = 'w-8 h-8') {
+      return `<img class="site-mark ${className}" src="images/dronamaps.png" alt="">`;
+    }
+
+    const pageScenes = {
+      dams: 'dams',
+      'cap-highways': 'road',
+      'cap-mining': 'mining',
+      'cap-urban': 'urban',
+      'cap-pipeline': 'pipeline',
+      'cap-agriculture': 'agriculture',
+      'cap-disaster': 'disaster',
+      technology: 'workstation',
+      'case-studies': 'urban',
+      about: 'capture',
+      careers: 'technology',
+      contact: 'dams',
+    };
+
+    const sceneDescriptions = {
+      dams: 'Drone survey and road surface reconstruction',
+      road: 'Highway interchange rendered as a 3D point cloud',
+      urban: 'Building footprints and reconstructed city blocks',
+      mining: 'Mine contours and stockpile surface mesh',
+      agriculture: 'Orchard survey with vegetation health overlay',
+      disaster: 'Simulated flooding over an elevation model',
+      pipeline: 'Utility alignment along a surveyed road',
+      workstation: 'Mapping team reviewing aerial imagery on a workstation',
+      technology: 'Survey engineer reviewing a 3D city model',
+      capture: 'Survey camera and its ground footprint',
+    };
+
+    function renderPageHero(innerHtml) {
+      const scene = pageScenes[state.currentPage];
+      const source = scene === 'workstation' ? 'images/workstation.png' : `images/survey-${scene}.webp`;
       return `
-        <svg
-          viewBox="0 0 64 64"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          class="${className}"
-          aria-label="DronaMaps Logo"
-        >
-          <rect width="64" height="64" rx="10" fill="#14171C" stroke="#2A2F38" stroke-width="2" />
-          <path d="M12 10H36C33 27 24 41 12 52V10Z" fill="#FFFFFF" />
-          <path d="M52 12V54H26C31 35 40 21 52 12Z" fill="#FFFFFF" />
-        </svg>
+        <section class="page-hero">
+          <img class="scene-image" src="${source}" alt="${sceneDescriptions[scene]}">
+          ${innerHtml}
+        </section>
       `;
     }
 
-    function renderTopoBackground(innerHtml, className = '') {
-      return `
-        <div class="relative overflow-hidden ${className}">
-          <div
-            class="pointer-events-none absolute inset-0 opacity-[0.07]"
-            style="
-              background-image:
-                linear-gradient(to right, #94A3B8 1px, transparent 1px),
-                linear-gradient(to bottom, #94A3B8 1px, transparent 1px);
-              background-size: 48px 48px;
-            "
-          ></div>
-          <div class="pointer-events-none absolute -top-40 -right-40 w-96 h-96 rounded-full bg-[#4F46E5]/10 blur-3xl"></div>
-          <div class="pointer-events-none absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-[#7C3AED]/10 blur-3xl"></div>
-          <div class="relative z-10">${innerHtml}</div>
-        </div>
-      `;
+    function playOverview(link, event) {
+      if (location.protocol === 'file:' || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      const player = document.createElement('iframe');
+      player.title = 'DronaMaps overview';
+      player.allow = 'autoplay; fullscreen; picture-in-picture';
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.src = 'https://www.youtube.com/embed/MCzC_LYAr5M?autoplay=1&rel=0';
+      link.replaceWith(player);
+      player.focus();
     }
 
     function renderSectionHeader({ eyebrow, title, subtitle, align = 'left' }) {
       const alignClass = align === 'center' ? 'text-center max-w-3xl mx-auto' : 'max-w-3xl';
       return `
-        <div class="mb-10 ${alignClass}">
+        <div class="section-heading mb-10 ${alignClass}">
           ${
             eyebrow
-              ? `<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C2026] border border-[#4F46E5]/40 text-[#A78BFA] text-xs font-semibold uppercase tracking-widest mb-4">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#4F46E5]"></span>
+              ? `<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C2026] border border-[#155ae5]/40 text-[#93C5FD] text-xs font-semibold uppercase tracking-widest mb-4">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#155ae5]"></span>
                   ${eyebrow}
                 </div>`
               : ''
@@ -1171,255 +1154,24 @@
       `;
     }
 
-    function getMockupState(key, layers) {
-      state.mockupRegistry[key] = layers;
-      if (!state.mockupStates[key]) {
-        const activeLayers = {};
-        layers.forEach((l, idx) => {
-          activeLayers[l] = idx < 4;
-        });
-        state.mockupStates[key] = {
-          viewMode: '2D Orthomosaic',
-          activeLayers,
-        };
-      }
-      return state.mockupStates[key];
+    const landscapes = [
+      { id: 'cap-highways', image: 'highways', title: 'Highways & roads', alt: 'A divided highway winding through forested hills' },
+      { id: 'cap-mining', image: 'mining', title: 'Mining', alt: 'Terraced benches and haul roads in an open pit mine' },
+      { id: 'cap-urban', image: 'urban', title: 'Urban mapping', alt: 'City blocks and intersecting roads seen from above' },
+    ];
+    let sceneIndex = 0;
+
+    function changeScene(step) {
+      sceneIndex = (sceneIndex + step + landscapes.length) % landscapes.length;
+      const scene = landscapes[sceneIndex];
+      document.querySelectorAll('.landscape').forEach((image, index) => {
+        image.hidden = index !== sceneIndex;
+      });
+      document.getElementById('scene-name').textContent = scene.title;
+      document.getElementById('scene-count').textContent = String(sceneIndex + 1).padStart(2, '0');
     }
-
-    function renderGeospatialMockupFrame({
-      key,
-      title,
-      assetLabel,
-      resolution = '1.8 cm/pixel',
-      coordinates = '22.9384° N, 86.0503° E',
-      metrics = [],
-      layers = [],
-    }) {
-      const mState = getMockupState(key, layers);
-      const activeCount = Object.values(mState.activeLayers).filter(Boolean).length;
-      const modes = ['2D Orthomosaic', '3D Point Cloud', 'Change Tracking'];
-
-      return `
-        <div class="rounded-2xl bg-[#14171C] border border-[#2A2F38] overflow-hidden shadow-2xl">
-          <!-- Top Telemetry Bar -->
-          <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-[#0D0F12] border-b border-[#2A2F38]">
-            <div class="flex items-center gap-3">
-              <div class="flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#2A2F38]"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-[#2A2F38]"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-[#4F46E5]"></span>
-              </div>
-              <span class="text-xs font-bold tracking-wider uppercase text-white">${title}</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              ${modes
-                .map(
-                  (mode, mIdx) => `
-                <button
-                  type="button"
-                  onclick="setMockupViewModeByIndex('${escapeHtml(key)}', ${mIdx})"
-                  class="px-2.5 py-1 rounded-md text-xs font-semibold transition-all ${
-                    mState.viewMode === mode
-                      ? 'bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white shadow'
-                      : 'bg-[#1C2026] text-[#94A3B8] hover:text-white border border-[#2A2F38]'
-                  }"
-                >
-                  ${mode}
-                </button>
-              `
-                )
-                .join('')}
-            </div>
-          </div>
-
-          <!-- Main Workspace -->
-          <div class="grid grid-cols-1 lg:grid-cols-12">
-            ${
-              layers.length > 0
-                ? `
-              <div class="lg:col-span-3 p-4 bg-[#14171C] border-b lg:border-b-0 lg:border-r border-[#2A2F38]">
-                <div class="flex items-center justify-between mb-3">
-                  <span class="text-xs font-bold uppercase tracking-wider text-[#94A3B8] flex items-center gap-1.5">
-                    <i data-lucide="layers" class="w-3.5 h-3.5 text-[#A78BFA]"></i> AI Feature Layers
-                  </span>
-                  <span class="text-[11px] font-mono text-[#A78BFA]">
-                    ${activeCount}/${layers.length}
-                  </span>
-                </div>
-                <div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
-                  ${layers
-                    .map((layer, lIdx) => {
-                      const isOn = !!mState.activeLayers[layer];
-                      return `
-                      <button
-                        type="button"
-                        onclick="toggleMockupLayerByIndex('${escapeHtml(key)}', ${lIdx})"
-                        class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors text-left ${
-                          isOn
-                            ? 'bg-[#4F46E5]/15 text-white border border-[#4F46E5]/40'
-                            : 'bg-[#1C2026]/60 text-[#94A3B8] border border-transparent hover:border-[#2A2F38]'
-                        }"
-                      >
-                        <span class="truncate">${layer}</span>
-                        <span
-                          class="w-3.5 h-3.5 rounded flex items-center justify-center shrink-0 ${
-                            isOn ? 'bg-[#4F46E5] text-white' : 'bg-[#2A2F38]'
-                          }"
-                        >
-                          ${isOn ? '<i data-lucide="check" class="w-2.5 h-2.5"></i>' : ''}
-                        </span>
-                      </button>
-                    `;
-                    })
-                    .join('')}
-                </div>
-              </div>
-            `
-                : ''
-            }
-
-            <!-- Viewport Canvas Placeholder -->
-            <div class="${
-              layers.length > 0 ? 'lg:col-span-9' : 'lg:col-span-12'
-            } relative min-h-[280px] sm:min-h-[340px] bg-[#0D0F12] flex flex-col justify-between p-5">
-              <div
-                class="pointer-events-none absolute inset-0 opacity-20"
-                style="
-                  background-image: radial-gradient(circle at 50% 50%, #4F46E5 1px, transparent 1px);
-                  background-size: 24px 24px;
-                "
-              ></div>
-
-              <!-- Top-left coordinate badge -->
-              <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
-                <span class="px-2.5 py-1 rounded bg-[#1C2026]/90 border border-[#2A2F38] font-mono text-[11px] text-[#CBD5E1]">
-                  GSD: ${resolution} • ${mState.viewMode}
-                </span>
-                <span class="px-2.5 py-1 rounded bg-[#1C2026]/90 border border-[#2A2F38] font-mono text-[11px] text-[#A78BFA]">
-                  ${coordinates}
-                </span>
-              </div>
-
-              <!-- Center Asset Swap Container -->
-              <div class="relative z-10 my-6 mx-auto max-w-md w-full rounded-xl border border-dashed border-[#4F46E5]/50 bg-[#14171C]/90 p-6 text-center backdrop-blur-sm">
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#2563EB]/20 to-[#7C3AED]/20 border border-[#4F46E5]/40 flex items-center justify-center mx-auto mb-3">
-                  <i data-lucide="compass" class="w-6 h-6 text-[#A78BFA]"></i>
-                </div>
-                <p class="text-xs font-mono uppercase tracking-widest text-[#A78BFA] mb-1">
-                  Interactive Viewport Placeholder
-                </p>
-                <p class="text-sm font-bold text-white">${assetLabel}</p>
-                <p class="text-xs text-[#94A3B8] mt-1.5">
-                  Drop high-resolution PNG / WebP ${mState.viewMode.toLowerCase()} screenshot here.
-                </p>
-              </div>
-
-              <!-- Bottom Metrics Strip -->
-              ${
-                metrics.length > 0
-                  ? `
-                <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  ${metrics
-                    .map(
-                      (m) => `
-                    <div class="rounded-lg bg-[#1C2026]/95 border border-[#2A2F38] px-3 py-2">
-                      <div class="text-[11px] text-[#94A3B8] truncate">${m.label}</div>
-                      <div class="text-sm font-bold font-mono text-white mt-0.5">${m.value}</div>
-                    </div>
-                  `
-                    )
-                    .join('')}
-                </div>
-              `
-                  : ''
-              }
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // ============================================================================
-    // PAGE 1: HOME
-    // ============================================================================
 
     function renderHomePage() {
-      const heroInner = `
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24">
-          <div class="max-w-5xl mx-auto text-center flex flex-col items-center">
-            <!-- Bold Black & White Logo Front and Center -->
-            <div class="mb-6">
-              ${renderDronaMapsLogo('w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 mx-auto shadow-2xl')}
-            </div>
-
-            <!-- Company Name Front and Center -->
-            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-[0.18em] text-white uppercase leading-none">
-              DRONAMAPS
-            </h1>
-
-            <!-- Tagline Front and Center -->
-            <p class="mt-5 text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.12]">
-              Corridor-Scale.
-              <span class="bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#A78BFA] bg-clip-text text-transparent">
-                Continuous.
-              </span>
-              3D Mapping.
-            </p>
-
-            <div class="mt-6 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1C2026] border border-[#4F46E5]/50 text-[#A78BFA] text-xs sm:text-sm font-semibold shadow-sm">
-              <i data-lucide="award" class="w-4 h-4 text-[#A78BFA] shrink-0"></i>
-              <span>2025 Gold National e-Governance Award Winner | Forbes 30 Under 30</span>
-            </div>
-
-            <p class="mt-6 text-lg sm:text-xl text-[#CBD5E1] max-w-3xl mx-auto leading-relaxed">
-              India's Corridor-Scale 3D Mapping &amp; Geospatial AI Platform — recreating physical
-              infrastructure in 3D with centimeter-level accuracy, tracked month-on-month.
-            </p>
-
-            <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <button
-                type="button"
-                onclick="navigate('contact')"
-                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#7C3AED] hover:brightness-110 text-white font-bold text-sm sm:text-base shadow-lg shadow-[#4F46E5]/25 transition-all"
-              >
-                Request Enterprise Demo <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </button>
-              <button
-                type="button"
-                onclick="navigate('dams')"
-                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#1C2026] hover:bg-[#252A33] border border-[#2A2F38] hover:border-[#4F46E5]/60 text-white font-bold text-sm sm:text-base transition-all"
-              >
-                Explore DAMS Platform <i data-lucide="chevron-right" class="w-4 h-4 text-[#A78BFA]"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- HERO TELEMETRY BAR (5 KPI TILES) -->
-          <div class="mt-14 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            ${[
-              { value: '400,000+ km', label: '3D Portfolio Mapped' },
-              { value: '~25,000 km', label: 'National Highways Scanned Monthly' },
-              { value: '120+', label: 'Highway & Road Feature Classes Tracked' },
-              { value: 'Petabyte-scale', label: 'Annotated Geospatial AI Data Library' },
-              { value: '2,000+', label: 'Drone Pilots Across 19+ States' },
-            ]
-              .map(
-                (kpi) => `
-              <div class="rounded-xl bg-[#14171C]/90 border border-[#2A2F38] hover:border-[#4F46E5]/50 p-4 sm:p-5 transition-colors">
-                <div class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-white">
-                  ${kpi.value}
-                </div>
-                <div class="mt-1.5 text-xs sm:text-sm text-[#94A3B8] leading-snug">
-                  ${kpi.label}
-                </div>
-              </div>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
-      `;
-
       const problemCards = [
         {
           icon: 'alert-triangle',
@@ -1441,87 +1193,62 @@
         },
       ];
 
+      const stats = [
+        ['400,000+', 'km', 'Mapped in 3D'],
+        ['25,000+', 'km', 'Highways scanned monthly'],
+        ['120+', '', 'Road feature classes tracked'],
+        ['Petabyte-scale', '', 'Annotated geospatial AI data library'],
+        ['2,000+', '', 'Drone pilots across 19+ states'],
+      ];
       return `
-        <div>
-          <!-- HERO SECTION -->
-          ${renderTopoBackground(heroInner, 'bg-[#0D0F12] border-b border-[#2A2F38]')}
-
-          <!-- EXECUTIVE OVERVIEW & EMBEDDED INTRO VIDEO -->
-          <section class="py-16 sm:py-24 bg-[#14171C] border-b border-[#2A2F38]">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                <div class="lg:col-span-6">
-                  ${renderSectionHeader({
-                    eyebrow: 'Executive Overview',
-                    title: 'India’s Largest Production B2G AI Deployment',
-                  })}
-                  <p class="text-[#CBD5E1] text-base sm:text-lg leading-relaxed">
-                    DronaMaps is a Corridor Scale 3D Mapping Platform, that uses drones to map national
-                    highways in 3D with centimeter level accuracy, tracked across time each month. Across
-                    India, the company scans over 25,000 km of national highways every month, and analyzes
-                    every centimeter of those highways month-to-month using advanced AI specifically
-                    trained to solve the use-case for roads and highways at scale. DronaMaps has mapped a
-                    3D portfolio of over 400,000 km, tracking more than 120 distinct highway and road
-                    feature classes — from millions of potholes, to centimeter scale cracks, for
-                    predictive infrastructure analytics. Our flagship platform, DAMS (Drone Analytics
-                    Monitoring System), is deployed in a joint venture with KPMG at national production
-                    scale, making it India's largest production AI use case in the B2G sector. DAMS
-                    won the 2025 Gold National e-Governance Award and is built on research from Johns
-                    Hopkins University, and is a Forbes 30 Under 30 startup.
-                  </p>
-                  <div class="mt-6 flex flex-wrap gap-3">
-                    <span class="px-3 py-1.5 rounded-lg bg-[#1C2026] border border-[#2A2F38] text-xs font-semibold text-[#A78BFA]">
-                      KPMG Joint Venture
-                    </span>
-                    <span class="px-3 py-1.5 rounded-lg bg-[#1C2026] border border-[#2A2F38] text-xs font-semibold text-[#CBD5E1]">
-                      Johns Hopkins Research DNA
-                    </span>
-                    <span class="px-3 py-1.5 rounded-lg bg-[#1C2026] border border-[#2A2F38] text-xs font-semibold text-[#CBD5E1]">
-                      1–5 cm/px 3D Fidelity
-                    </span>
-                  </div>
-                </div>
-
-                <div class="lg:col-span-6">
-                  <div class="rounded-2xl bg-[#0D0F12] border border-[#2A2F38] p-2.5 shadow-2xl">
-                    <div class="relative w-full overflow-hidden rounded-xl" style="padding-top: 56.25%;">
-                      <iframe
-                        class="absolute inset-0 w-full h-full"
-                        src="https://www.youtube.com/embed/MCzC_LYAr5M?rel=0&amp;modestbranding=1&amp;playsinline=1"
-                        title="DronaMaps 3 min Intro Video"
-                        frameborder="0"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen
-                      ></iframe>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 px-3 pt-3 pb-1 text-xs text-[#94A3B8]">
-                      <span class="font-semibold text-white">DronaMaps 3-Minute Platform Overview</span>
-                      <div class="flex items-center gap-3">
-                        <span class="font-mono text-[#A78BFA]">HD • Corridor 3D AI</span>
-                        <a
-                          href="https://youtu.be/MCzC_LYAr5M"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="font-semibold text-[#A78BFA] hover:text-white underline underline-offset-2 transition-colors"
-                        >
-                          Watch on YouTube ↗
-                        </a>
-                      </div>
-                    </div>
-                    ${
-                      window.location.protocol === 'file:'
-                        ? `<div class="mx-3 mt-2 mb-1 px-3 py-1.5 rounded-lg bg-[#14171C] border border-[#2A2F38] text-[11px] text-[#94A3B8]">
-                            YouTube embeds require an HTTP/HTTPS web server (such as Vercel, Netlify, or <span class="font-mono text-[#CBD5E1]">http://localhost</span>) to send a <span class="font-mono text-[#CBD5E1]">Referer</span> header. Use <a href="https://youtu.be/MCzC_LYAr5M" target="_blank" rel="noopener noreferrer" class="text-[#A78BFA] hover:text-white font-semibold underline">Watch on YouTube ↗</a> when previewing locally.
-                          </div>`
-                        : ''
-                    }
-                  </div>
-                </div>
+        <div class="landing">
+          <section class="panorama" aria-label="Explore industries">
+            ${landscapes.map((scene, index) => `
+              <img class="landscape"
+                src="images/${scene.image}.webp" alt="${scene.alt}"
+                ${index === sceneIndex ? 'fetchpriority="high"' : 'hidden loading="lazy"'} />
+            `).join('')}
+            <div class="intro">
+              <h1>Spatial intelligence<br>for infrastructure<span>.</span></h1>
+              <p>DronaMaps turns drone imagery into precise 3D maps, helping teams inspect assets and track change over time.</p>
+              <div class="actions">
+                <button class="pill" onclick="navigate('dams')">Explore DAMS <i data-lucide="arrow-right"></i></button>
+                <a href="https://youtu.be/MCzC_LYAr5M" target="_blank" rel="noopener noreferrer">
+                  <span class="play"><i data-lucide="play"></i></span> Watch overview
+                </a>
               </div>
             </div>
+            <div class="scene-bar">
+              <div class="switcher">
+                <button aria-label="Previous landscape" onclick="changeScene(-1)"><i data-lucide="arrow-left"></i></button>
+                <button aria-label="Next landscape" onclick="changeScene(1)"><i data-lucide="arrow-right"></i></button>
+                <span id="scene-count">0${sceneIndex + 1}</span><span class="rule"></span>03
+              </div>
+              <button class="scene-link" onclick="navigate(landscapes[sceneIndex].id)">
+                <span id="scene-name" aria-live="polite">${landscapes[sceneIndex].title}</span>
+                <i data-lucide="arrow-up-right"></i>
+              </button>
+            </div>
           </section>
-
+          <dl class="numbers">
+            ${stats.map(([value, unit, label]) => `
+              <div><dt>${label}</dt><dd>${value}<small>${unit}</small></dd></div>
+            `).join('')}
+          </dl>
+          <section class="feature">
+            <div>
+              <p class="overline">Executive overview</p>
+              <h2>Corridor-scale 3D mapping across India</h2>
+              <p>DronaMaps scans over 25,000 km of national highways every month at 1–5 cm per pixel. The Drone Analytics Monitoring System (DAMS) compares surveys of the same road over time. DAMS locates cracks, potholes and missing assets so teams can prioritise repairs and verify completed work.</p>
+              <p>Built on research from Johns Hopkins University, DAMS is deployed through a joint venture with KPMG. The platform received the 2025 National e-Governance Gold Award. DronaMaps has also been recognised by Forbes 30 Under 30.</p>
+              <button class="text-link" onclick="navigate('case-studies')">View case studies <i data-lucide="arrow-right"></i></button>
+            </div>
+            <a class="video-preview" aria-label="Watch DronaMaps overview" onclick="playOverview(this, event)"
+               href="https://youtu.be/MCzC_LYAr5M" target="_blank" rel="noopener noreferrer">
+              <img src="images/overview.jpg" alt="Drone survey from the DronaMaps overview video">
+              <span class="play"><i data-lucide="play"></i></span>
+            </a>
+          </section>
           <!-- THE PROBLEM WE SOLVE -->
           <section class="py-16 sm:py-24 bg-[#0D0F12] border-b border-[#2A2F38]">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1535,10 +1262,10 @@
                 ${problemCards
                   .map(
                     (item) => `
-                  <div class="rounded-2xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#4F46E5]/60 p-6 sm:p-7 transition-all">
+                  <div class="rounded-2xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#155ae5]/60 p-6 sm:p-7 transition-all">
                     <div class="flex items-center justify-between mb-5">
-                      <div class="w-11 h-11 rounded-xl bg-[#4F46E5]/15 border border-[#4F46E5]/40 flex items-center justify-center">
-                        <i data-lucide="${item.icon}" class="w-5 h-5 text-[#A78BFA]"></i>
+                      <div class="w-11 h-11 rounded-xl bg-[#155ae5]/15 border border-[#155ae5]/40 flex items-center justify-center">
+                        <i data-lucide="${item.icon}" class="w-5 h-5 text-[#93C5FD]"></i>
                       </div>
                       <span class="font-mono text-xl font-extrabold text-white">${item.stat}</span>
                     </div>
@@ -1559,7 +1286,7 @@
                 eyebrow: 'Multi-Sector Capabilities',
                 title: 'Geospatial AI Across Six Core Verticals',
                 subtitle:
-                  'Select any vertical to explore dedicated 3D mapping workflows, command center dashboards, and proven national deployments.',
+                  'Select any vertical to explore dedicated 3D mapping workflows, AI analytics, and national deployments.',
               })}
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 ${CAPABILITIES_MENU.map(
@@ -1567,23 +1294,23 @@
                   <button
                     type="button"
                     onclick="navigate('${cap.id}')"
-                    class="group text-left rounded-2xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#7C3AED]/70 p-6 transition-all hover:-translate-y-0.5 flex flex-col justify-between"
+                    class="group text-left rounded-2xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#347bf1]/70 p-6 transition-all hover:-translate-y-0.5 flex flex-col justify-between"
                   >
                     <div>
                       <div class="flex items-center justify-between mb-5">
-                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#2563EB]/20 to-[#7C3AED]/20 border border-[#4F46E5]/40 flex items-center justify-center group-hover:from-[#2563EB] group-hover:to-[#7C3AED] transition-all">
-                          <i data-lucide="${cap.icon}" class="w-5 h-5 text-[#A78BFA] group-hover:text-white transition-colors"></i>
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#2563EB]/20 to-[#347bf1]/20 border border-[#155ae5]/40 flex items-center justify-center group-hover:from-[#2563EB] group-hover:to-[#347bf1] transition-all">
+                          <i data-lucide="${cap.icon}" class="w-5 h-5 text-[#93C5FD] group-hover:text-white transition-colors"></i>
                         </div>
                         <span class="font-mono text-xs text-[#94A3B8]">0${idx + 1}</span>
                       </div>
-                      <h3 class="text-xl font-bold text-white group-hover:text-[#A78BFA] transition-colors">
+                      <h3 class="text-xl font-bold text-white group-hover:text-[#93C5FD] transition-colors">
                         ${cap.title}
                       </h3>
                       <p class="mt-2 text-sm text-[#94A3B8] leading-relaxed">${cap.shortDesc}</p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-[#2A2F38] flex items-center justify-between">
                       <span class="text-xs font-mono font-semibold text-[#CBD5E1]">${cap.stat}</span>
-                      <span class="inline-flex items-center gap-1 text-xs font-bold text-[#A78BFA] group-hover:translate-x-1 transition-transform">
+                      <span class="inline-flex items-center gap-1 text-xs font-bold text-[#93C5FD] group-hover:translate-x-1 transition-transform">
                         Explore <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                       </span>
                     </div>
@@ -1598,7 +1325,7 @@
           <section class="py-16 sm:py-20 bg-[#0D0F12]">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div class="text-center mb-10">
-                <p class="text-xs font-bold uppercase tracking-widest text-[#A78BFA]">
+                <p class="text-xs font-bold uppercase tracking-widest text-[#93C5FD]">
                   Trusted By National Authorities, Enterprises &amp; Strategic Partners
                 </p>
                 <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-white">
@@ -1608,7 +1335,7 @@
               <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
                 ${PARTNERS_LIST.map(
                   (partner) => `
-                  <div class="rounded-xl bg-[#14171C] border border-[#2A2F38] hover:border-[#4F46E5]/50 px-3 py-3.5 flex items-center justify-center text-center text-xs sm:text-sm font-bold text-[#CBD5E1] hover:text-white transition-colors">
+                  <div class="rounded-xl bg-[#14171C] border border-[#2A2F38] hover:border-[#155ae5]/50 px-3 py-3.5 flex items-center justify-center text-center text-xs sm:text-sm font-bold text-[#CBD5E1] hover:text-white transition-colors">
                     ${partner}
                   </div>
                 `
@@ -1620,9 +1347,15 @@
       `;
     }
 
-    // ============================================================================
-    // PAGE 2: DAMS PLATFORM
-    // ============================================================================
+    function renderMetrics(metrics) {
+      return `
+        <dl class="survey-metrics">
+          ${metrics.map(metric => `
+            <div><dt>${metric.label}</dt><dd>${metric.value}</dd></div>
+          `).join('')}
+        </dl>
+      `;
+    }
 
     function renderDamsPage() {
       const activeSuite = DAMS_SUITES.find((s) => s.id === state.activeSuiteId) || DAMS_SUITES[0];
@@ -1631,12 +1364,10 @@
       const heroInner = `
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
           <div class="max-w-4xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C2026] border border-[#4F46E5]/50 text-[#A78BFA] text-xs font-bold uppercase tracking-wider mb-5">
-              <i data-lucide="zap" class="w-3.5 h-3.5"></i> Flagship Enterprise SaaS • JV with KPMG
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C2026] border border-[#155ae5]/50 text-[#93C5FD] text-xs font-bold uppercase tracking-wider mb-5">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i> DAMS • JV with KPMG
             </div>
-            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-              DAMS: Drone Analytics Monitoring System
-            </h1>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">Drone Analytics Monitoring System</h1>
             <p class="mt-4 text-lg text-[#CBD5E1] leading-relaxed">
               Centimeter-level AI decision intelligence from 3D drone data across India's
               national highways — deployed at national production scale and honored with the
@@ -1681,7 +1412,7 @@
 
       return `
         <div class="bg-[#0D0F12]">
-          ${renderTopoBackground(heroInner, 'border-b border-[#2A2F38]')}
+          ${renderPageHero(heroInner)}
 
           <!-- 4 CORE AI ANALYTICS SUITES (INTERACTIVE TABS) -->
           <section class="py-16 bg-[#14171C] border-b border-[#2A2F38]">
@@ -1690,10 +1421,10 @@
                 eyebrow: '4 Core AI Analytics Suites',
                 title: 'Purpose-Built Deep Learning for Every Highway Stage',
                 subtitle:
-                  'Switch between DAMS operational suites to inspect extracted feature classes and command center views.',
+                  'Select a suite to see which features it tracks.',
               })}
 
-              <!-- Blue/Purple Tab Bar -->
+              <!-- DAMS suite selector -->
               <div class="flex flex-wrap gap-2.5 mb-8">
                 ${DAMS_SUITES.map(
                   (suite) => `
@@ -1702,8 +1433,8 @@
                     onclick="setActiveSuite('${suite.id}')"
                     class="px-4 py-2.5 rounded-xl text-sm font-bold transition-all ${
                       state.activeSuiteId === suite.id
-                        ? 'bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#7C3AED] text-white shadow-lg shadow-[#4F46E5]/25'
-                        : 'bg-[#1C2026] text-[#94A3B8] hover:text-white border border-[#2A2F38] hover:border-[#4F46E5]/50'
+                        ? 'bg-gradient-to-r from-[#1044b3] via-[#155ae5] to-[#347bf1] text-white shadow-lg shadow-[#155ae5]/25'
+                        : 'bg-[#1C2026] text-[#94A3B8] hover:text-white border border-[#2A2F38] hover:border-[#155ae5]/50'
                     }"
                   >
                     ${suite.name}
@@ -1713,7 +1444,7 @@
               </div>
 
               <!-- Active Suite Details -->
-              <div class="rounded-2xl bg-[#0D0F12] border border-[#2A2F38] p-6 sm:p-8 mb-8">
+              <div class="rounded-2xl bg-[#0D0F12] border border-[#2A2F38] p-6 sm:p-8">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-5 border-b border-[#2A2F38]">
                   <div>
                     <h3 class="text-2xl font-extrabold text-white">${activeSuite.name}</h3>
@@ -1721,7 +1452,7 @@
                       ${activeSuite.summary}
                     </p>
                   </div>
-                  <span class="px-3.5 py-1.5 rounded-full bg-[#4F46E5]/15 border border-[#4F46E5]/40 text-xs font-bold text-[#A78BFA]">
+                  <span class="px-3.5 py-1.5 rounded-full bg-[#155ae5]/15 border border-[#155ae5]/40 text-xs font-bold text-[#93C5FD]">
                     ${activeSuite.badge}
                   </span>
                 </div>
@@ -1731,7 +1462,7 @@
                     .map(
                       (grp) => `
                     <div class="rounded-xl bg-[#1C2026] border border-[#2A2F38] p-5">
-                      <h4 class="text-sm font-bold uppercase tracking-wider text-[#A78BFA] mb-3">
+                      <h4 class="text-sm font-bold uppercase tracking-wider text-[#93C5FD] mb-3">
                         ${grp.title}
                       </h4>
                       <ul class="space-y-2.5">
@@ -1739,7 +1470,7 @@
                           .map(
                             (item) => `
                           <li class="flex items-start gap-2.5 text-sm text-[#CBD5E1]">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#4F46E5] shrink-0 mt-0.5"></i>
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#155ae5] shrink-0 mt-0.5"></i>
                             <span>${item}</span>
                           </li>
                         `
@@ -1753,16 +1484,6 @@
                 </div>
               </div>
 
-              <!-- Interactive Command Center Mockup for Selected Suite -->
-              ${renderGeospatialMockupFrame({
-                key: `dams-${activeSuite.id}`,
-                title: activeSuite.mockup.title,
-                assetLabel: activeSuite.mockup.assetLabel,
-                resolution: activeSuite.mockup.resolution,
-                coordinates: activeSuite.mockup.coordinates,
-                metrics: activeSuite.mockup.metrics,
-                layers: activeSuite.mockup.layers,
-              })}
             </div>
           </section>
 
@@ -1788,7 +1509,7 @@
                         Uploaded → QC Passed → 3D Reconstructed → Published
                       </p>
                     </div>
-                    <i data-lucide="bar-chart-3" class="w-5 h-5 text-[#A78BFA]"></i>
+                    <i data-lucide="bar-chart-3" class="w-5 h-5 text-[#93C5FD]"></i>
                   </div>
                   <div class="h-72 w-full relative">
                     <canvas id="damsThroughputChart"></canvas>
@@ -1806,7 +1527,7 @@
                         Multi-suite extraction from a single standardized drone flight
                       </p>
                     </div>
-                    <i data-lucide="activity" class="w-5 h-5 text-[#A78BFA]"></i>
+                    <i data-lucide="activity" class="w-5 h-5 text-[#93C5FD]"></i>
                   </div>
                   <div class="h-72 w-full relative">
                     <canvas id="damsSuiteChart"></canvas>
@@ -1834,11 +1555,11 @@
                     onclick="setActivePhase(${idx})"
                     class="text-left p-4 rounded-xl border transition-all ${
                       state.activePhase === idx
-                        ? 'bg-gradient-to-br from-[#2563EB]/25 to-[#7C3AED]/25 border-[#7C3AED] text-white'
-                        : 'bg-[#1C2026] border-[#2A2F38] text-[#94A3B8] hover:border-[#4F46E5]/50 hover:text-white'
+                        ? 'bg-gradient-to-br from-[#1044b3]/25 to-[#347bf1]/25 border-[#347bf1] text-white'
+                        : 'bg-[#1C2026] border-[#2A2F38] text-[#94A3B8] hover:border-[#155ae5]/50 hover:text-white'
                     }"
                   >
-                    <div class="font-mono text-xs font-bold text-[#A78BFA] mb-1">
+                    <div class="font-mono text-xs font-bold text-[#93C5FD] mb-1">
                       PHASE ${item.phase}
                     </div>
                     <div class="text-xs sm:text-sm font-bold leading-snug">${item.title}</div>
@@ -1847,9 +1568,9 @@
                 ).join('')}
               </div>
 
-              <div class="rounded-2xl bg-[#0D0F12] border border-[#4F46E5]/40 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div class="rounded-2xl bg-[#0D0F12] border border-[#155ae5]/40 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div>
-                  <span class="text-xs font-mono uppercase tracking-widest text-[#A78BFA]">
+                  <span class="text-xs font-mono uppercase tracking-widest text-[#93C5FD]">
                     Phase ${currentPhase.phase} Focus
                   </span>
                   <h3 class="text-2xl font-extrabold text-white mt-1">
@@ -1862,7 +1583,7 @@
                 <button
                   type="button"
                   onclick="navigate('contact')"
-                  class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white font-bold text-sm hover:brightness-110 transition-all"
+                  class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#1044b3] to-[#347bf1] text-white font-bold text-sm hover:brightness-110 transition-all"
                 >
                   Schedule DAMS Walkthrough <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
@@ -1882,7 +1603,7 @@
                   .map(
                     (feat) => `
                   <div class="rounded-xl bg-[#1C2026] border border-[#2A2F38] p-6">
-                    <i data-lucide="${feat.icon}" class="w-6 h-6 text-[#A78BFA] mb-4"></i>
+                    <i data-lucide="${feat.icon}" class="w-6 h-6 text-[#93C5FD] mb-4"></i>
                     <h3 class="text-base font-bold text-white mb-2">${feat.title}</h3>
                     <p class="text-sm text-[#94A3B8] leading-relaxed">${feat.desc}</p>
                   </div>
@@ -1906,16 +1627,21 @@
       const heroInner = `
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
           <div class="max-w-4xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C2026] border border-[#4F46E5]/50 text-[#A78BFA] text-xs font-bold uppercase tracking-wider mb-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C2026] border border-[#155ae5]/50 text-[#93C5FD] text-xs font-bold uppercase tracking-wider mb-5">
               ${data.eyebrow}
             </div>
-            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-              ${data.title}
-            </h1>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">${data.title}</h1>
             <p class="mt-4 text-lg text-[#CBD5E1] leading-relaxed">${data.subtitle}</p>
           </div>
 
-          <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
+
+        </div>
+      `;
+
+      return `
+        <div class="bg-[#0D0F12]">
+          ${renderPageHero(heroInner)}
+          <div class="summary-strip grid grid-cols-2 lg:grid-cols-4 gap-4">
             ${data.kpis
               .map(
                 (kpi) => `
@@ -1927,13 +1653,8 @@
               )
               .join('')}
           </div>
-        </div>
-      `;
-
-      return `
-        <div class="bg-[#0D0F12]">
           <!-- Quick Vertical Switcher -->
-          <div class="bg-[#14171C] border-b border-[#2A2F38]">
+          <div class="industry-nav">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-2 overflow-x-auto">
               <span class="text-xs font-bold uppercase tracking-wider text-[#94A3B8] mr-2 shrink-0">
                 Capabilities:
@@ -1945,7 +1666,7 @@
                   onclick="navigate('${item.id}')"
                   class="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${
                     capId === item.id
-                      ? 'bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white'
+                      ? 'bg-gradient-to-r from-[#1044b3] to-[#347bf1] text-white'
                       : 'bg-[#1C2026] text-[#94A3B8] hover:text-white border border-[#2A2F38]'
                   }"
                 >
@@ -1957,7 +1678,7 @@
           </div>
 
           <!-- Hero Banner -->
-          ${renderTopoBackground(heroInner, 'border-b border-[#2A2F38]')}
+
 
           <!-- Key Geospatial & AI Capabilities -->
           <section class="py-16 bg-[#14171C] border-b border-[#2A2F38]">
@@ -1972,7 +1693,7 @@
                     (cap) => `
                   <div class="rounded-2xl bg-[#1C2026] border border-[#2A2F38] p-6">
                     <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
-                      <i data-lucide="check-circle-2" class="w-5 h-5 text-[#A78BFA] shrink-0"></i>
+                      <i data-lucide="check-circle-2" class="w-5 h-5 text-[#93C5FD] shrink-0"></i>
                       ${cap.title}
                     </h3>
                     <p class="text-sm text-[#94A3B8] leading-relaxed">${cap.desc}</p>
@@ -1982,16 +1703,7 @@
                   .join('')}
               </div>
 
-              <!-- Interactive Dashboard Mockup -->
-              ${renderGeospatialMockupFrame({
-                key: capId,
-                title: data.mockup.title,
-                assetLabel: data.mockup.assetLabel,
-                resolution: data.mockup.resolution,
-                coordinates: data.mockup.coordinates,
-                metrics: data.mockup.metrics,
-                layers: data.mockup.layers,
-              })}
+              ${renderMetrics(data.metrics)}
 
               <!-- Optional Embedded Capability Video (Mining) -->
               ${
@@ -2015,12 +1727,12 @@
                   <div class="flex flex-wrap items-center justify-between gap-2 px-3 pt-3 pb-1 text-xs text-[#94A3B8]">
                     <span class="font-semibold text-white">${data.video.title}</span>
                     <div class="flex items-center gap-3">
-                      <span class="font-mono text-[#A78BFA]">${data.video.badge}</span>
+                      <span class="font-mono text-[#93C5FD]">${data.video.badge}</span>
                       <a
                         href="${data.video.watchUrl}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="font-semibold text-[#A78BFA] hover:text-white underline underline-offset-2 transition-colors"
+                        class="font-semibold text-[#93C5FD] hover:text-white underline underline-offset-2 transition-colors"
                       >
                         Watch on YouTube ↗
                       </a>
@@ -2029,7 +1741,7 @@
                   ${
                     window.location.protocol === 'file:'
                       ? `<div class="mx-3 mt-2 mb-1 px-3 py-1.5 rounded-lg bg-[#14171C] border border-[#2A2F38] text-[11px] text-[#94A3B8]">
-                          YouTube embeds require an HTTP/HTTPS web server (such as Vercel, Netlify, or <span class="font-mono text-[#CBD5E1]">http://localhost</span>) to send a <span class="font-mono text-[#CBD5E1]">Referer</span> header. Use <a href="${data.video.watchUrl}" target="_blank" rel="noopener noreferrer" class="text-[#A78BFA] hover:text-white font-semibold underline">Watch on YouTube ↗</a> when previewing locally.
+                          YouTube embeds require an HTTP/HTTPS web server (such as Vercel, Netlify, or <span class="font-mono text-[#CBD5E1]">http://localhost</span>) to send a <span class="font-mono text-[#CBD5E1]">Referer</span> header. Use <a href="${data.video.watchUrl}" target="_blank" rel="noopener noreferrer" class="text-[#93C5FD] hover:text-white font-semibold underline">Watch on YouTube ↗</a> when previewing locally.
                         </div>`
                       : ''
                   }
@@ -2051,9 +1763,9 @@
                 ${data.deployments
                   .map(
                     (dep) => `
-                  <div class="rounded-2xl bg-[#14171C] border border-[#2A2F38] hover:border-[#4F46E5]/50 p-6 transition-colors">
-                    <div class="w-9 h-9 rounded-lg bg-[#4F46E5]/15 border border-[#4F46E5]/40 flex items-center justify-center mb-4">
-                      <i data-lucide="map-pin" class="w-4 h-4 text-[#A78BFA]"></i>
+                  <div class="rounded-2xl bg-[#14171C] border border-[#2A2F38] hover:border-[#155ae5]/50 p-6 transition-colors">
+                    <div class="w-9 h-9 rounded-lg bg-[#155ae5]/15 border border-[#155ae5]/40 flex items-center justify-center mb-4">
+                      <i data-lucide="map-pin" class="w-4 h-4 text-[#93C5FD]"></i>
                     </div>
                     <h3 class="text-base font-bold text-white mb-2">${dep.name}</h3>
                     <p class="text-sm text-[#94A3B8] leading-relaxed">${dep.detail}</p>
@@ -2063,7 +1775,7 @@
                   .join('')}
               </div>
 
-              <div class="mt-12 rounded-2xl bg-gradient-to-r from-[#2563EB]/20 via-[#4F46E5]/20 to-[#7C3AED]/20 border border-[#4F46E5]/40 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div class="mt-12 rounded-2xl bg-gradient-to-r from-[#1044b3]/20 via-[#155ae5]/20 to-[#347bf1]/20 border border-[#155ae5]/40 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
                   <h3 class="text-xl font-bold text-white">
                     Deploy DronaMaps for Your ${data.title} Mandate
@@ -2075,7 +1787,7 @@
                 <button
                   type="button"
                   onclick="navigate('contact')"
-                  class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white font-bold text-sm hover:brightness-110 transition-all"
+                  class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#1044b3] to-[#347bf1] text-white font-bold text-sm hover:brightness-110 transition-all"
                 >
                   Book a Demo <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
@@ -2219,12 +1931,10 @@
       const heroInner = `
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
           <div class="max-w-4xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C2026] border border-[#4F46E5]/50 text-[#A78BFA] text-xs font-bold uppercase tracking-wider mb-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C2026] border border-[#155ae5]/50 text-[#93C5FD] text-xs font-bold uppercase tracking-wider mb-5">
               <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Deep-Tech Architecture
             </div>
-            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-              Technology &amp; Geospatial AI Backbone
-            </h1>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">How we reconstruct the world in 3D</h1>
             <p class="mt-4 text-lg text-[#CBD5E1] leading-relaxed">
               From autoscaling containerized photogrammetry to 60+ proprietary Geo-RCNN models and
               spatio-temporal NeRF pipelines — engineered to process India's entire road and
@@ -2236,7 +1946,7 @@
 
       return `
         <div class="bg-[#0D0F12]">
-          ${renderTopoBackground(heroInner, 'border-b border-[#2A2F38]')}
+          ${renderPageHero(heroInner)}
 
           <!-- 4-LAYER END-TO-END AUTOMATED PIPELINE -->
           <section class="py-16 bg-[#14171C] border-b border-[#2A2F38]">
@@ -2256,15 +1966,15 @@
                     onclick="setActiveLayer(${idx})"
                     class="text-left p-5 rounded-2xl border transition-all ${
                       state.activeLayer === idx
-                        ? 'bg-gradient-to-br from-[#2563EB]/25 to-[#7C3AED]/25 border-[#7C3AED] text-white'
-                        : 'bg-[#1C2026] border-[#2A2F38] text-[#94A3B8] hover:border-[#4F46E5]/50 hover:text-white'
+                        ? 'bg-gradient-to-br from-[#1044b3]/25 to-[#347bf1]/25 border-[#347bf1] text-white'
+                        : 'bg-[#1C2026] border-[#2A2F38] text-[#94A3B8] hover:border-[#155ae5]/50 hover:text-white'
                     }"
                   >
                     <div class="flex items-center justify-between mb-3">
-                      <span class="font-mono text-xs font-bold text-[#A78BFA]">
+                      <span class="font-mono text-xs font-bold text-[#93C5FD]">
                         LAYER ${layer.num}
                       </span>
-                      <i data-lucide="${layer.icon}" class="w-5 h-5 text-[#A78BFA]"></i>
+                      <i data-lucide="${layer.icon}" class="w-5 h-5 text-[#93C5FD]"></i>
                     </div>
                     <div class="text-base font-bold">${layer.title}</div>
                   </button>
@@ -2282,7 +1992,7 @@
                     .map(
                       (node, i) => `
                     <div class="rounded-xl bg-[#1C2026] border border-[#2A2F38] p-4 flex items-start gap-3">
-                      <span class="w-6 h-6 rounded-full bg-[#4F46E5]/20 border border-[#4F46E5]/50 text-[#A78BFA] font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                      <span class="w-6 h-6 rounded-full bg-[#155ae5]/20 border border-[#155ae5]/50 text-[#93C5FD] font-mono text-xs font-bold flex items-center justify-center shrink-0">
                         ${i + 1}
                       </span>
                       <span class="text-sm text-[#CBD5E1] leading-relaxed">${node}</span>
@@ -2311,9 +2021,9 @@
                   ${aiBlocks
                     .map(
                       (block, idx) => `
-                    <div class="relative rounded-xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#7C3AED]/70 p-4 flex flex-col justify-between transition-colors">
+                    <div class="relative rounded-xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#347bf1]/70 p-4 flex flex-col justify-between transition-colors">
                       <div>
-                        <div class="text-xs font-mono font-bold text-[#A78BFA] mb-1.5">
+                        <div class="text-xs font-mono font-bold text-[#93C5FD] mb-1.5">
                           ${block.step}
                         </div>
                         <p class="text-xs text-[#CBD5E1] leading-relaxed">${block.detail}</p>
@@ -2321,7 +2031,7 @@
                       ${
                         idx < 5
                           ? `<div class="hidden lg:flex justify-end mt-3">
-                              <i data-lucide="arrow-right" class="w-4 h-4 text-[#4F46E5]"></i>
+                              <i data-lucide="arrow-right" class="w-4 h-4 text-[#155ae5]"></i>
                             </div>`
                           : ''
                       }
@@ -2336,7 +2046,7 @@
                   ${aiOutputs
                     .map(
                       (out) => `
-                    <div class="rounded-xl bg-[#0D0F12] border border-[#4F46E5]/30 p-4">
+                    <div class="rounded-xl bg-[#0D0F12] border border-[#155ae5]/30 p-4">
                       <div class="text-xs font-bold uppercase tracking-wider text-white mb-2">
                         ${out.title}
                       </div>
@@ -2344,7 +2054,7 @@
                         .map(
                           (it) => `
                         <div class="text-xs text-[#94A3B8] flex items-center gap-1.5 mt-1">
-                          <span class="w-1.5 h-1.5 rounded-full bg-[#7C3AED]"></span>
+                          <span class="w-1.5 h-1.5 rounded-full bg-[#347bf1]"></span>
                           ${it}
                         </div>
                       `
@@ -2368,7 +2078,7 @@
               })}
               <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="rounded-2xl bg-[#1C2026] border border-[#2A2F38] p-6">
-                  <i data-lucide="sparkles" class="w-6 h-6 text-[#A78BFA] mb-4"></i>
+                  <i data-lucide="sparkles" class="w-6 h-6 text-[#93C5FD] mb-4"></i>
                   <h3 class="text-lg font-bold text-white mb-2">
                     Text-to-Speech Gen AI Co-Pilots
                   </h3>
@@ -2378,7 +2088,7 @@
                   </p>
                 </div>
                 <div class="rounded-2xl bg-[#1C2026] border border-[#2A2F38] p-6">
-                  <i data-lucide="box" class="w-6 h-6 text-[#A78BFA] mb-4"></i>
+                  <i data-lucide="box" class="w-6 h-6 text-[#93C5FD] mb-4"></i>
                   <h3 class="text-lg font-bold text-white mb-2">
                     Synthetic Data &amp; VR Digital Twins
                   </h3>
@@ -2388,7 +2098,7 @@
                   </p>
                 </div>
                 <div class="rounded-2xl bg-[#1C2026] border border-[#2A2F38] p-6">
-                  <i data-lucide="database" class="w-6 h-6 text-[#A78BFA] mb-4"></i>
+                  <i data-lucide="database" class="w-6 h-6 text-[#93C5FD] mb-4"></i>
                   <h3 class="text-lg font-bold text-white mb-2">
                     Seamless Enterprise Integrations
                   </h3>
@@ -2419,11 +2129,11 @@
                     onclick="setActiveStage(${idx})"
                     class="text-left p-4 rounded-xl border transition-all ${
                       state.activeStage === idx
-                        ? 'bg-gradient-to-br from-[#2563EB]/25 to-[#7C3AED]/25 border-[#7C3AED] text-white'
+                        ? 'bg-gradient-to-br from-[#1044b3]/25 to-[#347bf1]/25 border-[#347bf1] text-white'
                         : 'bg-[#1C2026] border-[#2A2F38] text-[#94A3B8] hover:text-white'
                     }"
                   >
-                    <div class="font-mono text-xs font-bold text-[#A78BFA]">${st.stage}</div>
+                    <div class="font-mono text-xs font-bold text-[#93C5FD]">${st.stage}</div>
                     <div class="text-sm font-bold mt-1">${st.title}</div>
                     <div class="text-[11px] font-mono text-[#CBD5E1] mt-2 opacity-80">
                       ${st.mode}
@@ -2434,9 +2144,9 @@
                   .join('')}
               </div>
 
-              <div class="rounded-2xl bg-[#14171C] border border-[#4F46E5]/40 p-6">
+              <div class="rounded-2xl bg-[#14171C] border border-[#155ae5]/40 p-6">
                 <div class="flex flex-wrap items-center gap-3 mb-2">
-                  <span class="px-2.5 py-1 rounded bg-[#4F46E5]/20 text-[#A78BFA] font-mono text-xs font-bold">
+                  <span class="px-2.5 py-1 rounded bg-[#155ae5]/20 text-[#93C5FD] font-mono text-xs font-bold">
                     ${currentStage.stage}
                   </span>
                   <span class="text-xs font-mono text-[#CBD5E1]">
@@ -2489,12 +2199,10 @@
       const heroInner = `
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
           <div class="max-w-4xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C2026] border border-[#4F46E5]/50 text-[#A78BFA] text-xs font-bold uppercase tracking-wider mb-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C2026] border border-[#155ae5]/50 text-[#93C5FD] text-xs font-bold uppercase tracking-wider mb-5">
               <i data-lucide="target" class="w-3.5 h-3.5"></i> Verified Production Impact
             </div>
-            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-              Case Studies &amp; National Impact
-            </h1>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">Mapping projects across India</h1>
             <p class="mt-4 text-lg text-[#CBD5E1] leading-relaxed">
               From India's entire National Highway corridor network to state-wide urban
               governance, disaster response, and public health deployments.
@@ -2505,7 +2213,7 @@
 
       return `
         <div class="bg-[#0D0F12]">
-          ${renderTopoBackground(heroInner, 'border-b border-[#2A2F38]')}
+          ${renderPageHero(heroInner)}
 
           <!-- FILTERABLE CASE STUDIES GRID -->
           <section class="py-16 bg-[#14171C] border-b border-[#2A2F38]">
@@ -2519,7 +2227,7 @@
                     onclick="setCaseFilterByIndex(${idx})"
                     class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                       state.caseFilter === cat
-                        ? 'bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white shadow'
+                        ? 'bg-gradient-to-r from-[#1044b3] to-[#347bf1] text-white shadow'
                         : 'bg-[#1C2026] text-[#94A3B8] hover:text-white border border-[#2A2F38]'
                     }"
                   >
@@ -2534,16 +2242,16 @@
                 ${filtered
                   .map(
                     (study) => `
-                  <div class="rounded-2xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#4F46E5]/60 p-6 sm:p-7 flex flex-col justify-between transition-all">
+                  <div class="rounded-2xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#155ae5]/60 p-6 sm:p-7 flex flex-col justify-between transition-all">
                     <div>
                       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                        <span class="px-2.5 py-1 rounded-md bg-[#4F46E5]/15 border border-[#4F46E5]/40 text-xs font-bold text-[#A78BFA]">
+                        <span class="px-2.5 py-1 rounded-md bg-[#155ae5]/15 border border-[#155ae5]/40 text-xs font-bold text-[#93C5FD]">
                           ${study.category}
                         </span>
                         <span class="text-xs font-mono text-[#94A3B8]">${study.location}</span>
                       </div>
                       <h3 class="text-xl font-extrabold text-white">${study.title}</h3>
-                      <div class="mt-1.5 text-xs font-semibold text-[#A78BFA]">${study.badge}</div>
+                      <div class="mt-1.5 text-xs font-semibold text-[#93C5FD]">${study.badge}</div>
                       <p class="mt-3 text-sm text-[#CBD5E1] leading-relaxed">${study.summary}</p>
                     </div>
 
@@ -2552,7 +2260,7 @@
                         .map(
                           (m) => `
                         <div class="flex items-start gap-2 text-xs text-[#CBD5E1]">
-                          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#4F46E5] shrink-0 mt-0.5"></i>
+                          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#155ae5] shrink-0 mt-0.5"></i>
                           <span>${m}</span>
                         </div>
                       `
@@ -2580,7 +2288,7 @@
                     (t) => `
                   <div class="rounded-2xl bg-[#14171C] border border-[#2A2F38] p-6 sm:p-8 flex flex-col justify-between">
                     <div>
-                      <i data-lucide="quote" class="w-8 h-8 text-[#4F46E5] mb-4 opacity-80"></i>
+                      <i data-lucide="quote" class="w-8 h-8 text-[#155ae5] mb-4 opacity-80"></i>
                       <p class="text-base text-[#CBD5E1] leading-relaxed italic">
                         &ldquo;${t.quote}&rdquo;
                       </p>
@@ -2600,9 +2308,9 @@
           <!-- PUBLISHED RESEARCH HIGHLIGHT -->
           <section class="py-16 bg-[#14171C]">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div class="rounded-2xl bg-[#0D0F12] border border-[#4F46E5]/40 p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+              <div class="rounded-2xl bg-[#0D0F12] border border-[#155ae5]/40 p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
                 <div class="max-w-3xl">
-                  <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#A78BFA] mb-3">
+                  <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#93C5FD] mb-3">
                     <i data-lucide="book-open" class="w-4 h-4"></i> Published Government Compendium • Chapter 12
                   </div>
                   <h3 class="text-xl sm:text-2xl font-extrabold text-white">
@@ -2635,12 +2343,10 @@
       const heroInner = `
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
           <div class="max-w-4xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C2026] border border-[#4F46E5]/50 text-[#A78BFA] text-xs font-bold uppercase tracking-wider mb-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C2026] border border-[#155ae5]/50 text-[#93C5FD] text-xs font-bold uppercase tracking-wider mb-5">
               <i data-lucide="globe" class="w-3.5 h-3.5"></i> Mapping With A Purpose
             </div>
-            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-              About DronaMaps Private Limited
-            </h1>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">About DronaMaps</h1>
             <p class="mt-5 text-lg text-[#CBD5E1] leading-relaxed">
               Built on research from <strong class="text-white">Johns Hopkins University</strong>,
               registered in Indore (Madhya Pradesh), and incubated at
@@ -2714,7 +2420,7 @@
 
       return `
         <div class="bg-[#0D0F12]">
-          ${renderTopoBackground(heroInner, 'border-b border-[#2A2F38]')}
+          ${renderPageHero(heroInner)}
 
           <!-- COMPANY MILESTONES TIMELINE (2016–2026) -->
           <section class="py-16 bg-[#14171C] border-b border-[#2A2F38]">
@@ -2727,8 +2433,8 @@
                 ${milestones
                   .map(
                     (m) => `
-                  <div class="rounded-2xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#4F46E5]/60 p-5 transition-colors">
-                    <div class="font-mono text-lg font-extrabold text-[#A78BFA] mb-2">${m.year}</div>
+                  <div class="rounded-2xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#155ae5]/60 p-5 transition-colors">
+                    <div class="font-mono text-lg font-extrabold text-[#93C5FD] mb-2">${m.year}</div>
                     <h3 class="text-sm font-bold text-white mb-2">${m.title}</h3>
                     <p class="text-xs text-[#94A3B8] leading-relaxed">${m.desc}</p>
                   </div>
@@ -2751,13 +2457,13 @@
                 ${leaders
                   .map(
                     (leader) => `
-                  <div class="group rounded-2xl bg-[#14171C] border border-[#2A2F38] hover:border-[#7C3AED] p-6 sm:p-7 flex items-center gap-5 transition-all">
-                    <div class="w-20 h-20 rounded-2xl bg-[#1C2026] border-2 border-[#2A2F38] group-hover:border-[#4F46E5] flex items-center justify-center shrink-0 font-extrabold text-2xl text-white tracking-tight transition-colors">
+                  <div class="group rounded-2xl bg-[#14171C] border border-[#2A2F38] hover:border-[#347bf1] p-6 sm:p-7 flex items-center gap-5 transition-all">
+                    <div class="w-20 h-20 rounded-2xl bg-[#1C2026] border-2 border-[#2A2F38] group-hover:border-[#155ae5] flex items-center justify-center shrink-0 font-extrabold text-2xl text-white tracking-tight transition-colors">
                       ${leader.initials}
                     </div>
                     <div>
                       <h3 class="text-xl font-extrabold text-white">${leader.name}</h3>
-                      <div class="text-sm font-bold text-[#A78BFA]">${leader.role}</div>
+                      <div class="text-sm font-bold text-[#93C5FD]">${leader.role}</div>
                       <p class="mt-1.5 text-xs sm:text-sm text-[#94A3B8]">${leader.creds}</p>
                       <a
                         href="mailto:${leader.email}"
@@ -2780,13 +2486,13 @@
                 ${advisors
                   .map(
                     (adv) => `
-                  <div class="rounded-2xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#4F46E5]/60 p-5 flex items-center gap-4 transition-colors">
+                  <div class="rounded-2xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#155ae5]/60 p-5 flex items-center gap-4 transition-colors">
                     <div class="w-14 h-14 rounded-xl bg-[#14171C] border border-[#2A2F38] flex items-center justify-center font-bold text-lg text-[#CBD5E1] shrink-0">
                       ${adv.initials}
                     </div>
                     <div>
                       <div class="text-base font-bold text-white">${adv.name}</div>
-                      <div class="text-xs font-semibold text-[#A78BFA]">${adv.role}</div>
+                      <div class="text-xs font-semibold text-[#93C5FD]">${adv.role}</div>
                       <div class="text-xs text-[#94A3B8] mt-0.5">${adv.org}</div>
                     </div>
                   </div>
@@ -2807,9 +2513,9 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 ${AWARDS_LIST.map(
                   (award) => `
-                  <div class="rounded-xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#4F46E5]/60 p-5 flex items-start gap-3.5 transition-colors">
-                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#2563EB]/20 to-[#7C3AED]/20 border border-[#4F46E5]/40 flex items-center justify-center shrink-0">
-                      <i data-lucide="award" class="w-5 h-5 text-[#A78BFA]"></i>
+                  <div class="rounded-xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#155ae5]/60 p-5 flex items-start gap-3.5 transition-colors">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#1044b3]/20 to-[#347bf1]/20 border border-[#155ae5]/40 flex items-center justify-center shrink-0">
+                      <i data-lucide="award" class="w-5 h-5 text-[#93C5FD]"></i>
                     </div>
                     <div>
                       <div class="text-sm font-bold text-white leading-snug">${award.title}</div>
@@ -2853,12 +2559,10 @@
       const heroInner = `
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
           <div class="max-w-4xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C2026] border border-[#4F46E5]/50 text-[#A78BFA] text-xs font-bold uppercase tracking-wider mb-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C2026] border border-[#155ae5]/50 text-[#93C5FD] text-xs font-bold uppercase tracking-wider mb-5">
               <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Careers at DronaMaps
             </div>
-            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-              Build India's Largest Production Geospatial AI Platform
-            </h1>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">Build the next generation of 3D maps</h1>
             <p class="mt-4 text-lg text-[#CBD5E1] leading-relaxed">
               Work on <strong class="text-white">petabyte-scale geospatial data</strong>, custom
               Geo-RCNN &amp; Gaussian Splatting / NeRF pipelines, and 25,000+ km/month of real-world national impact —
@@ -2871,7 +2575,7 @@
                 href="${CAREERS_PORTAL_URL}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#7C3AED] hover:brightness-110 text-white font-bold text-sm sm:text-base shadow-lg shadow-[#4F46E5]/25 transition-all"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#1044b3] via-[#155ae5] to-[#347bf1] hover:brightness-110 text-white font-bold text-sm sm:text-base shadow-lg shadow-[#155ae5]/25 transition-all"
               >
                 View All Current Openings &amp; Apply
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -2879,7 +2583,14 @@
             </div>
           </div>
 
-          <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        </div>
+      `;
+
+      return `
+        <div class="bg-[#0D0F12]">
+          ${renderPageHero(heroInner)}
+          <div class="summary-strip grid grid-cols-1 md:grid-cols-3 gap-5">
             ${perks
               .map(
                 (perk) => `
@@ -2891,12 +2602,6 @@
               )
               .join('')}
           </div>
-        </div>
-      `;
-
-      return `
-        <div class="bg-[#0D0F12]">
-          ${renderTopoBackground(heroInner, 'border-b border-[#2A2F38]')}
 
           <!-- OPEN ROLES -->
           <section class="py-16 bg-[#14171C]">
@@ -2904,8 +2609,8 @@
               <!-- Open Positions Section Header + Prominent External Redirect CTA -->
               <div class="mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 <div class="max-w-3xl">
-                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C2026] border border-[#4F46E5]/40 text-[#A78BFA] text-xs font-semibold uppercase tracking-widest mb-4">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#4F46E5]"></span>
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C2026] border border-[#155ae5]/40 text-[#93C5FD] text-xs font-semibold uppercase tracking-widest mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#155ae5]"></span>
                     Open Positions
                   </div>
                   <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
@@ -2917,7 +2622,7 @@
                     href="${CAREERS_PORTAL_URL}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#7C3AED] hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-[#4F46E5]/25 transition-all"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#1044b3] via-[#155ae5] to-[#347bf1] hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-[#155ae5]/25 transition-all"
                   >
                     View All Current Openings &amp; Apply
                     <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -2934,7 +2639,7 @@
                     onclick="setSelectedDeptByIndex(${idx})"
                     class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                       state.selectedDept === dept
-                        ? 'bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white shadow'
+                        ? 'bg-gradient-to-r from-[#1044b3] to-[#347bf1] text-white shadow'
                         : 'bg-[#1C2026] text-[#94A3B8] hover:text-white border border-[#2A2F38]'
                     }"
                   >
@@ -2959,7 +2664,7 @@
                       href="${CAREERS_PORTAL_URL}"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] hover:brightness-110 text-white text-sm font-bold transition-all"
+                      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#1044b3] to-[#347bf1] hover:brightness-110 text-white text-sm font-bold transition-all"
                     >
                       Submit General Application <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
@@ -2971,11 +2676,11 @@
                   ${filteredRoles
                     .map(
                       (role) => `
-                        <div class="rounded-2xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#4F46E5]/60 p-6 flex flex-col md:flex-row md:items-center justify-between gap-5 transition-colors">
+                        <div class="rounded-2xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#155ae5]/60 p-6 flex flex-col md:flex-row md:items-center justify-between gap-5 transition-colors">
                           <div class="max-w-3xl">
                             <!-- Card Metadata Badges: Grouped Department, Location / Mode, and Joining -->
                             <div class="flex flex-wrap items-center gap-2 mb-2.5">
-                              <span class="px-2.5 py-0.5 rounded bg-[#4F46E5]/15 border border-[#4F46E5]/40 text-xs font-bold text-[#A78BFA]">
+                              <span class="px-2.5 py-0.5 rounded bg-[#155ae5]/15 border border-[#155ae5]/40 text-xs font-bold text-[#93C5FD]">
                                 ${role.department}
                               </span>
                               <span class="px-2.5 py-0.5 rounded bg-[#0D0F12] border border-[#2A2F38] text-xs font-mono text-[#CBD5E1]">
@@ -2993,7 +2698,7 @@
                             href="${role.applyLink}"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] hover:brightness-110 text-white font-bold text-sm transition-all"
+                            class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#1044b3] to-[#347bf1] hover:brightness-110 text-white font-bold text-sm transition-all"
                           >
                             Apply Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
                           </a>
@@ -3018,12 +2723,10 @@
       const heroInner = `
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
           <div class="max-w-3xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C2026] border border-[#4F46E5]/50 text-[#A78BFA] text-xs font-bold uppercase tracking-wider mb-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C2026] border border-[#155ae5]/50 text-[#93C5FD] text-xs font-bold uppercase tracking-wider mb-5">
               <i data-lucide="mail" class="w-3.5 h-3.5"></i> Enterprise &amp; Government Inquiries
             </div>
-            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-              Book a Demo or Partner With Us
-            </h1>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">Talk to our team</h1>
             <p class="mt-4 text-lg text-[#CBD5E1] leading-relaxed">
               Connect with our enterprise team for corridor-scale deployments, DAMS walkthroughs, or media and investor inquiries.
             </p>
@@ -3049,7 +2752,7 @@
                 type="text"
                 required
                 placeholder="Your name"
-                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#4F46E5] px-4 py-3 text-sm text-white outline-none"
+                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#155ae5] px-4 py-3 text-sm text-white outline-none"
               />
             </div>
             <div>
@@ -3060,7 +2763,7 @@
                 type="text"
                 required
                 placeholder="e.g. NHAI / State PWD / EPC Firm"
-                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#4F46E5] px-4 py-3 text-sm text-white outline-none"
+                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#155ae5] px-4 py-3 text-sm text-white outline-none"
               />
             </div>
           </div>
@@ -3071,7 +2774,7 @@
               </label>
               <select
                 required
-                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#4F46E5] px-4 py-3 text-sm text-white outline-none"
+                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#155ae5] px-4 py-3 text-sm text-white outline-none"
               >
                 <option value="Highways & Roads">Highways &amp; Roads</option>
                 <option value="Urban">Urban</option>
@@ -3088,7 +2791,7 @@
               <input
                 type="text"
                 placeholder="e.g. 500 km / 120 sq. km"
-                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#4F46E5] px-4 py-3 text-sm text-white outline-none"
+                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#155ae5] px-4 py-3 text-sm text-white outline-none"
               />
             </div>
           </div>
@@ -3100,7 +2803,7 @@
               rows="4"
               required
               placeholder="Tell us about your corridor, smart city, or monitoring requirements..."
-              class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#4F46E5] px-4 py-3 text-sm text-white outline-none resize-none"
+              class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#155ae5] px-4 py-3 text-sm text-white outline-none resize-none"
             ></textarea>
           </div>
         `;
@@ -3115,7 +2818,7 @@
                 type="text"
                 required
                 placeholder="Company or Pilot Name"
-                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#4F46E5] px-4 py-3 text-sm text-white outline-none"
+                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#155ae5] px-4 py-3 text-sm text-white outline-none"
               />
             </div>
             <div>
@@ -3124,7 +2827,7 @@
               </label>
               <select
                 required
-                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#4F46E5] px-4 py-3 text-sm text-white outline-none"
+                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#155ae5] px-4 py-3 text-sm text-white outline-none"
               >
                 <option value="RPC Certified">DGCA RPC Certified</option>
                 <option value="In Process">Certification In Process</option>
@@ -3142,7 +2845,7 @@
                 min="1"
                 required
                 placeholder="Number of drones"
-                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#4F46E5] px-4 py-3 text-sm text-white outline-none"
+                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#155ae5] px-4 py-3 text-sm text-white outline-none"
               />
             </div>
             <div>
@@ -3153,7 +2856,7 @@
                 type="text"
                 required
                 placeholder="e.g. Maharashtra, UP, Gujarat"
-                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#4F46E5] px-4 py-3 text-sm text-white outline-none"
+                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#155ae5] px-4 py-3 text-sm text-white outline-none"
               />
             </div>
           </div>
@@ -3165,7 +2868,7 @@
               type="text"
               required
               placeholder="email@company.com • +91-XXXXXXXXXX"
-              class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#4F46E5] px-4 py-3 text-sm text-white outline-none"
+              class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#155ae5] px-4 py-3 text-sm text-white outline-none"
             />
           </div>
         `;
@@ -3180,7 +2883,7 @@
                 type="text"
                 required
                 placeholder="Your name"
-                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#4F46E5] px-4 py-3 text-sm text-white outline-none"
+                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#155ae5] px-4 py-3 text-sm text-white outline-none"
               />
             </div>
             <div>
@@ -3191,7 +2894,7 @@
                 type="email"
                 required
                 placeholder="name@organization.com"
-                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#4F46E5] px-4 py-3 text-sm text-white outline-none"
+                class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#155ae5] px-4 py-3 text-sm text-white outline-none"
               />
             </div>
           </div>
@@ -3199,7 +2902,7 @@
             <label class="block text-xs font-bold uppercase tracking-wider text-[#CBD5E1] mb-1.5">
               Inquiry Type
             </label>
-            <select class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#4F46E5] px-4 py-3 text-sm text-white outline-none">
+            <select class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#155ae5] px-4 py-3 text-sm text-white outline-none">
               <option value="Investor Relations">Investor Relations</option>
               <option value="Media & Press">Media &amp; Press</option>
               <option value="Strategic Partnership">Strategic Partnership</option>
@@ -3214,7 +2917,7 @@
               rows="4"
               required
               placeholder="How can we help?"
-              class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#4F46E5] px-4 py-3 text-sm text-white outline-none resize-none"
+              class="w-full rounded-xl bg-[#14171C] border border-[#2A2F38] focus:border-[#155ae5] px-4 py-3 text-sm text-white outline-none resize-none"
             ></textarea>
           </div>
         `;
@@ -3222,7 +2925,7 @@
 
       return `
         <div class="bg-[#0D0F12]">
-          ${renderTopoBackground(heroInner, 'border-b border-[#2A2F38]')}
+          ${renderPageHero(heroInner)}
 
           <section class="py-16 bg-[#14171C]">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -3238,7 +2941,7 @@
                         onclick="resetContactTab('${t.id}')"
                         class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                           state.contactTab === t.id
-                            ? 'bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white shadow'
+                            ? 'bg-gradient-to-r from-[#1044b3] to-[#347bf1] text-white shadow'
                             : 'bg-[#1C2026] text-[#94A3B8] hover:text-white border border-[#2A2F38]'
                         }"
                       >
@@ -3253,8 +2956,8 @@
                     state.contactSubmitted
                       ? `
                     <div class="py-12 text-center">
-                      <div class="w-14 h-14 rounded-full bg-[#4F46E5]/20 border border-[#4F46E5] flex items-center justify-center mx-auto mb-4">
-                        <i data-lucide="check-circle-2" class="w-7 h-7 text-[#A78BFA]"></i>
+                      <div class="w-14 h-14 rounded-full bg-[#155ae5]/20 border border-[#155ae5] flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="check-circle-2" class="w-7 h-7 text-[#93C5FD]"></i>
                       </div>
                       <h3 class="text-2xl font-extrabold text-white">Inquiry Submitted</h3>
                       <p class="text-sm text-[#94A3B8] mt-2 max-w-md mx-auto">
@@ -3264,7 +2967,7 @@
                       <button
                         type="button"
                         onclick="setContactSubmitted(false)"
-                        class="mt-6 px-5 py-2.5 rounded-xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#4F46E5] text-white text-sm font-bold"
+                        class="mt-6 px-5 py-2.5 rounded-xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#155ae5] text-white text-sm font-bold"
                       >
                         Send Another Inquiry
                       </button>
@@ -3275,7 +2978,7 @@
                       ${formFieldsHtml}
                       <button
                         type="submit"
-                        class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#7C3AED] hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-[#4F46E5]/25 transition-all"
+                        class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#1044b3] via-[#155ae5] to-[#347bf1] hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-[#155ae5]/25 transition-all"
                       >
                         Submit Inquiry <i data-lucide="arrow-right" class="w-4 h-4"></i>
                       </button>
@@ -3293,7 +2996,7 @@
                     <div class="space-y-5">
                       <div class="pb-4 border-b border-[#2A2F38]">
                         <div class="text-sm font-bold text-white">Utkarsh Singh</div>
-                        <div class="text-xs font-semibold text-[#A78BFA] mb-2">
+                        <div class="text-xs font-semibold text-[#93C5FD] mb-2">
                           Founder &amp; CEO
                         </div>
                         <div class="space-y-1 text-xs font-mono text-[#CBD5E1]">
@@ -3308,7 +3011,7 @@
 
                       <div class="pb-4 border-b border-[#2A2F38]">
                         <div class="text-sm font-bold text-white">Poonam Gupta</div>
-                        <div class="text-xs font-semibold text-[#A78BFA] mb-2">
+                        <div class="text-xs font-semibold text-[#93C5FD] mb-2">
                           Chief Business Officer (CBO)
                         </div>
                         <div class="space-y-1 text-xs font-mono text-[#CBD5E1]">
@@ -3326,14 +3029,14 @@
                           Executive CC
                         </div>
                         <div class="flex items-center gap-2 text-xs font-mono text-white">
-                          <i data-lucide="mail" class="w-3.5 h-3.5 text-[#A78BFA]"></i> directors@dronamaps.com
+                          <i data-lucide="mail" class="w-3.5 h-3.5 text-[#93C5FD]"></i> directors@dronamaps.com
                         </div>
                       </div>
                     </div>
                   </div>
 
                   <div class="rounded-2xl bg-[#0D0F12] border border-[#2A2F38] p-6">
-                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#A78BFA] mb-2">
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#93C5FD] mb-2">
                       <i data-lucide="map-pin" class="w-4 h-4"></i> Footprint
                     </div>
                     <p class="text-sm font-bold text-white">DronaMaps Private Limited</p>
@@ -3376,9 +3079,9 @@
         blueGrad.addColorStop(0, 'rgba(37, 99, 235, 0.45)');
         blueGrad.addColorStop(1, 'rgba(37, 99, 235, 0)');
 
-        const purpleGrad = ctx.createLinearGradient(0, 0, 0, 260);
-        purpleGrad.addColorStop(0, 'rgba(124, 58, 237, 0.45)');
-        purpleGrad.addColorStop(1, 'rgba(124, 58, 237, 0)');
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, 260);
+        skyGrad.addColorStop(0, 'rgba(69, 168, 238, 0.45)');
+        skyGrad.addColorStop(1, 'rgba(69, 168, 238, 0)');
 
         throughputChartInstance = new Chart(ctx, {
           type: 'line',
@@ -3388,24 +3091,24 @@
               {
                 label: 'Data Uploaded (km)',
                 data: DAMS_THROUGHPUT_DATA.map((d) => d.uploaded),
-                borderColor: '#2563EB',
+                borderColor: '#5794ff',
                 backgroundColor: blueGrad,
                 borderWidth: 2,
                 fill: true,
                 tension: 0.35,
                 pointRadius: 3,
-                pointBackgroundColor: '#2563EB',
+                pointBackgroundColor: '#5794ff',
               },
               {
                 label: 'AI Analytics Published (km)',
                 data: DAMS_THROUGHPUT_DATA.map((d) => d.published),
-                borderColor: '#A78BFA',
-                backgroundColor: purpleGrad,
+                borderColor: '#45a8ee',
+                backgroundColor: skyGrad,
                 borderWidth: 2,
                 fill: true,
                 tension: 0.35,
                 pointRadius: 3,
-                pointBackgroundColor: '#A78BFA',
+                pointBackgroundColor: '#45a8ee',
               },
             ],
           },
@@ -3417,11 +3120,11 @@
             plugins: {
               legend: {
                 position: 'bottom',
-                labels: { color: '#CBD5E1', font: { size: 12 } },
+                labels: { color: '#d3ddec', font: { size: 12 } },
               },
               tooltip: {
                 backgroundColor: '#1C2026',
-                borderColor: '#4F46E5',
+                borderColor: '#5794ff',
                 borderWidth: 1,
                 titleColor: '#FFFFFF',
                 bodyColor: '#CBD5E1',
@@ -3430,12 +3133,12 @@
             },
             scales: {
               x: {
-                grid: { color: '#2A2F38' },
-                ticks: { color: '#94A3B8', font: { size: 12 } },
+                grid: { color: '#2a303b' },
+                ticks: { color: '#b4c0d3', font: { size: 12 } },
               },
               y: {
-                grid: { color: '#2A2F38' },
-                ticks: { color: '#94A3B8', font: { size: 12 } },
+                grid: { color: '#2a303b' },
+                ticks: { color: '#b4c0d3', font: { size: 12 } },
               },
             },
           },
@@ -3452,7 +3155,7 @@
               {
                 label: 'Analyzed Length (km)',
                 data: DAMS_SUITE_DATA.map((d) => d.kms),
-                backgroundColor: '#4F46E5',
+                backgroundColor: '#155ae5',
                 borderRadius: { topRight: 6, bottomRight: 6 },
                 borderSkipped: false,
               },
@@ -3467,7 +3170,7 @@
               legend: { display: false },
               tooltip: {
                 backgroundColor: '#1C2026',
-                borderColor: '#7C3AED',
+                borderColor: '#347bf1',
                 borderWidth: 1,
                 titleColor: '#FFFFFF',
                 bodyColor: '#CBD5E1',
@@ -3476,12 +3179,12 @@
             },
             scales: {
               x: {
-                grid: { color: '#2A2F38' },
-                ticks: { color: '#94A3B8', font: { size: 12 } },
+                grid: { color: '#2a303b' },
+                ticks: { color: '#b4c0d3', font: { size: 12 } },
               },
               y: {
-                grid: { color: '#2A2F38' },
-                ticks: { color: '#CBD5E1', font: { size: 11 } },
+                grid: { color: '#2a303b' },
+                ticks: { color: '#d3ddec', font: { size: 11 } },
               },
             },
           },
@@ -3513,7 +3216,6 @@
       'Project Management & Operations',
     ];
 
-    const MOCKUP_MODES = ['2D Orthomosaic', '3D Point Cloud', 'Change Tracking'];
 
     function navigate(pageId) {
       state.currentPage = pageId;
@@ -3586,23 +3288,6 @@
       renderApp();
     }
 
-    function setMockupViewModeByIndex(key, modeIdx) {
-      if (state.mockupStates[key]) {
-        state.mockupStates[key].viewMode = MOCKUP_MODES[modeIdx] || '2D Orthomosaic';
-        renderApp();
-      }
-    }
-
-    function toggleMockupLayerByIndex(key, layerIdx) {
-      const layers = state.mockupRegistry[key];
-      if (state.mockupStates[key] && layers && layers[layerIdx] !== undefined) {
-        const layerName = layers[layerIdx];
-        state.mockupStates[key].activeLayers[layerName] =
-          !state.mockupStates[key].activeLayers[layerName];
-        renderApp();
-      }
-    }
-
     // Close capabilities dropdown on outside click
     document.addEventListener('mousedown', (e) => {
       const dropdownContainer = document.getElementById('capDropdownContainer');
@@ -3646,19 +3331,17 @@
 
       appEl.innerHTML = `
         <!-- STICKY TOP NAVBAR -->
-        <header class="sticky top-0 z-40 bg-[#0D0F12]/85 backdrop-blur-md border-b border-[#2A2F38]">
+        <header class="${state.currentPage === 'home' ? 'home-header' : ''} sticky top-0 z-40 bg-[#0D0F12]/85 backdrop-blur-md border-b border-[#2A2F38]">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="h-16 sm:h-18 flex items-center justify-between gap-4">
               <!-- Brand Left -->
               <button
                 type="button"
                 onclick="navigate('home')"
-                class="flex items-center gap-2.5 group focus:outline-none"
+                class="brand flex items-center gap-2.5"
               >
                 ${renderDronaMapsLogo('w-9 h-9')}
-                <span class="text-lg font-extrabold tracking-widest text-white group-hover:text-[#A78BFA] transition-colors">
-                  DRONAMAPS
-                </span>
+                <span>DronaMaps</span>
               </button>
 
               <!-- Desktop Center Nav -->
@@ -3672,9 +3355,10 @@
                   <button
                     type="button"
                     onclick="navigate('${link.id}')"
+                    aria-current="${state.currentPage === link.id ? 'page' : 'false'}"
                     class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
                       state.currentPage === link.id
-                        ? 'bg-[#4F46E5]/15 text-[#A78BFA]'
+                        ? 'bg-[#155ae5]/15 text-[#93C5FD]'
                         : 'text-[#CBD5E1] hover:text-white hover:bg-[#1C2026]'
                     }"
                   >
@@ -3691,7 +3375,7 @@
                     onclick="toggleCapDropdown(event)"
                     class="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
                       isCapabilityActive || state.capDropdownOpen
-                        ? 'bg-[#4F46E5]/15 text-[#A78BFA]'
+                        ? 'bg-[#155ae5]/15 text-[#93C5FD]'
                         : 'text-[#CBD5E1] hover:text-white hover:bg-[#1C2026]'
                     }"
                   >
@@ -3713,12 +3397,12 @@
                             onclick="navigate('${cap.id}')"
                             class="w-full flex items-start gap-3 p-3 rounded-xl text-left transition-all ${
                               active
-                                ? 'bg-gradient-to-r from-[#2563EB]/25 to-[#7C3AED]/25 border border-[#4F46E5]/50'
-                                : 'hover:bg-[#4F46E5]/15 border border-transparent'
+                                ? 'bg-gradient-to-r from-[#1044b3]/25 to-[#347bf1]/25 border border-[#155ae5]/50'
+                                : 'hover:bg-[#155ae5]/15 border border-transparent'
                             }"
                           >
                             <div class="w-8 h-8 rounded-lg bg-[#1C2026] border border-[#2A2F38] flex items-center justify-center shrink-0 mt-0.5">
-                              <i data-lucide="${cap.icon}" class="w-4 h-4 text-[#A78BFA]"></i>
+                              <i data-lucide="${cap.icon}" class="w-4 h-4 text-[#93C5FD]"></i>
                             </div>
                             <div>
                               <div class="text-sm font-bold text-white">${cap.title}</div>
@@ -3748,7 +3432,7 @@
                     onclick="navigate('${link.id}')"
                     class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
                       state.currentPage === link.id
-                        ? 'bg-[#4F46E5]/15 text-[#A78BFA]'
+                        ? 'bg-[#155ae5]/15 text-[#93C5FD]'
                         : 'text-[#CBD5E1] hover:text-white hover:bg-[#1C2026]'
                     }"
                   >
@@ -3764,9 +3448,8 @@
                 <button
                   type="button"
                   onclick="navigate('contact')"
-                  class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#7C3AED] hover:brightness-110 text-white text-sm font-bold shadow-md shadow-[#4F46E5]/25 transition-all"
-                >
-                  Book a Demo
+                  class="demo">
+                  Book a Demo <i data-lucide="arrow-up-right"></i>
                 </button>
                 <button
                   type="button"
@@ -3800,7 +3483,7 @@
                   onclick="navigate('${link.id}')"
                   class="w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-bold ${
                     state.currentPage === link.id
-                      ? 'bg-[#4F46E5]/20 text-[#A78BFA]'
+                      ? 'bg-[#155ae5]/20 text-[#93C5FD]'
                       : 'text-[#CBD5E1] hover:bg-[#1C2026]'
                   }"
                 >
@@ -3818,7 +3501,7 @@
                   class="w-full flex items-center justify-between px-3.5 py-2.5 text-sm font-bold text-white"
                 >
                   <span>Capabilities</span>
-                  <i data-lucide="chevron-down" class="w-4 h-4 text-[#A78BFA] transition-transform ${
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-[#93C5FD] transition-transform ${
                     state.mobileCapOpen ? 'rotate-180' : ''
                   }"></i>
                 </button>
@@ -3833,7 +3516,7 @@
                         onclick="navigate('${cap.id}')"
                         class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold ${
                           state.currentPage === cap.id
-                            ? 'bg-[#4F46E5]/20 text-[#A78BFA]'
+                            ? 'bg-[#155ae5]/20 text-[#93C5FD]'
                             : 'text-[#94A3B8] hover:text-white hover:bg-[#1C2026]'
                         }"
                       >
@@ -3860,7 +3543,7 @@
                   onclick="navigate('${link.id}')"
                   class="w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-bold ${
                     state.currentPage === link.id
-                      ? 'bg-[#4F46E5]/20 text-[#A78BFA]'
+                      ? 'bg-[#155ae5]/20 text-[#93C5FD]'
                       : 'text-[#CBD5E1] hover:bg-[#1C2026]'
                   }"
                 >
@@ -3873,7 +3556,7 @@
               <button
                 type="button"
                 onclick="navigate('contact')"
-                class="w-full mt-3 py-3 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white font-bold text-sm"
+                class="w-full mt-3 py-3 rounded-xl bg-gradient-to-r from-[#1044b3] to-[#347bf1] text-white font-bold text-sm"
               >
                 Book a Demo
               </button>
@@ -3894,9 +3577,7 @@
               <div class="lg:col-span-4">
                 <div class="flex items-center gap-2.5 mb-4">
                   ${renderDronaMapsLogo('w-8 h-8')}
-                  <span class="text-lg font-extrabold tracking-widest text-white">
-                    DRONAMAPS
-                  </span>
+                  <span class="wordmark">DronaMaps</span>
                 </div>
                 <p class="text-sm text-[#94A3B8] leading-relaxed">
                   Corridor-Scale 3D Mapping &amp; Geospatial AI Platform recreating national
@@ -3906,7 +3587,7 @@
                   A NASSCOM CoE Gurugram incubated startup — MeitY initiative.
                 </p>
                 <div class="mt-4 flex flex-wrap gap-2">
-                  <span class="px-2.5 py-1 rounded bg-[#1C2026] border border-[#4F46E5]/40 text-[11px] font-bold text-[#A78BFA]">
+                  <span class="px-2.5 py-1 rounded bg-[#1C2026] border border-[#155ae5]/40 text-[11px] font-bold text-[#93C5FD]">
                     2025 Gold National e-Governance Award
                   </span>
                   <span class="px-2.5 py-1 rounded bg-[#1C2026] border border-[#2A2F38] text-[11px] font-bold text-white">
@@ -3936,7 +3617,7 @@
                       <button
                         type="button"
                         onclick="navigate('${item.id}')"
-                        class="hover:text-[#A78BFA] transition-colors"
+                        class="hover:text-[#93C5FD] transition-colors"
                       >
                         ${item.label}
                       </button>
@@ -3959,7 +3640,7 @@
                       <button
                         type="button"
                         onclick="navigate('${cap.id}')"
-                        class="hover:text-[#A78BFA] transition-colors"
+                        class="hover:text-[#93C5FD] transition-colors"
                       >
                         ${cap.title}
                       </button>
