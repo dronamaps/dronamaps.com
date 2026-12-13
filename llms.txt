@@ -1,0 +1,38 @@
+# DronaMaps
+
+> DronaMaps builds Corridor-Scale AI and Spatial AI for infrastructure. The company turns drone imagery into 1–5 cm/pixel 3D maps and AI analytics for highways, cities, mining, agriculture, disaster management and utilities. Its flagship platform, DAMS (Drone Analytics Monitoring System), is deployed with KPMG for India's national highways. It analyses 25,000+ km every month and won the 2025 Gold National e-Governance Award.
+
+DronaMaps Private Limited is an Indian deep-tech geospatial AI company. It was founded in 2016 on research from Johns Hopkins University and incubated at NASSCOM CoE Gurugram (a MeitY initiative). Offices are in Indore (registered) and New Delhi (corporate). Contact: info@dronamaps.com.
+
+Key facts:
+- 400,000+ km mapped in 3D; 25,000+ km of national highways scanned every month at 1–5 cm per pixel
+- 120+ road feature classes tracked by AI; 140,000+ O&M defects pushed to authorities via API
+- Petabyte-scale annotated geospatial AI training library; 40–60+ in-house Geo-RCNN models
+- 2,000+ drone pilots across 19+ states
+- Clients and partners include NHAI, MoRTH, NHIDCL, BRO, KPMG, Google Cloud, SAP, Larsen & Toubro, Reliance, GIZ, NDRF, Indian Army, Indian Navy, and the governments of Punjab, Andhra Pradesh, Meghalaya and Rajasthan
+- Awards: 2025 Gold National e-Governance Award (DAMS), Forbes 30 Under 30 Asia, NASSCOM Product of the Year 2017, NASSCOM Emerge 50, Esri Outstanding Geospatial Innovation 2018, Economic Times Innovation Award, BusinessWorld Startup of the Year 2019
+
+## Platform
+
+- [DAMS — Drone Analytics Monitoring System](https://dronamaps.com/llms-full.txt): Corridor-Scale AI for highways, with four suites: Under-Construction, Operations & Maintenance, Road Safety and Plantation. It covers monthly change tracking, defect detection (potholes, cracks, edge drops, encroachments), chainage strip charts, SLA billing and a ground-truthing mobile app.
+- [Technology](https://dronamaps.com/llms-full.txt): a 4-layer cloud-native pipeline (ingestion, automated QA/QC, reconstruction and analytics, human-in-the-loop delivery), Geo-RCNN spatio-temporal 3D AI, NeRF scene representation, and integrations with ArcGIS, SAP and REST APIs.
+
+## Capabilities
+
+- Highways & Roads: corridor-scale 3D mapping, 120+ AI features, monthly O&M analytics
+- Urban: city-scale 3D digital twins, drone-based property tax, ULBs and Smart Cities (165+ ULBs, 16 AMRUT towns)
+- Mining: centimeter-accurate cut & fill volumetrics and pit compliance (6M+ m³ tracked)
+- Agriculture: plant health (VARI), mandi mapping, rural decision support (110+ mandis)
+- Disaster Management: DEM/DSM flood simulation, evacuation routing, public health (133 districts, 7 states)
+- Pipeline & Utilities: water and sewage alignment, junction elevation, utility pole AI (81+ villages)
+
+## Pages
+
+- [Home](https://dronamaps.com/): overview of DronaMaps, DAMS, capabilities, case studies, about and contact (single-page site)
+- [Careers](https://dronamaps.com/careers.html): open roles in AI, software, GIS, hardware, cybersecurity, project management and operations
+- [Full site text](https://dronamaps.com/llms-full.txt): every section of the website as Markdown
+
+## Optional
+
+- [Overview video](https://youtu.be/MCzC_LYAr5M)
+- [Sitemap](https://dronamaps.com/sitemap.xml)

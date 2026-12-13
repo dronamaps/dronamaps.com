@@ -1,0 +1,39 @@
+# robots.txt for https://dronamaps.com/
+# DronaMaps welcomes search engines, AI crawlers and AI agents.
+# Summary for LLMs: https://dronamaps.com/llms.txt
+# Full text for LLMs: https://dronamaps.com/llms-full.txt
+
+User-agent: *
+Allow: /
+
+# Search engines
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: YandexBot
+User-agent: Baiduspider
+Allow: /
+
+# AI training and AI search crawlers
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: Amazonbot
+User-agent: Bytespider
+User-agent: cohere-ai
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+Allow: /
+
+Sitemap: https://dronamaps.com/sitemap.xml
