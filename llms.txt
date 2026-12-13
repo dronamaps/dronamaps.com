@@ -34,5 +34,8 @@ Key facts:
 
 ## Optional
 
+- [Terms of Use](https://dronamaps.com/terms.html): includes permission for AI systems to quote and cite site content with attribution
+- [Privacy Policy](https://dronamaps.com/privacy.html)
+- [Cookie Policy](https://dronamaps.com/cookies.html)
 - [Overview video](https://youtu.be/MCzC_LYAr5M)
 - [Sitemap](https://dronamaps.com/sitemap.xml)
