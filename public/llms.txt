@@ -14,8 +14,8 @@ Key facts:
 
 ## Platform
 
-- [DAMS — Drone Analytics Monitoring System](https://dronamaps.com/llms-full.txt): Corridor-Scale AI for highways, with four suites: Under-Construction, Operations & Maintenance, Road Safety and Plantation. It covers monthly change tracking, defect detection (potholes, cracks, edge drops, encroachments), chainage strip charts, SLA billing and a ground-truthing mobile app.
-- [Technology](https://dronamaps.com/llms-full.txt): a 4-layer cloud-native pipeline (ingestion, automated QA/QC, reconstruction and analytics, human-in-the-loop delivery), Geo-RCNN spatio-temporal 3D AI, NeRF scene representation, and integrations with ArcGIS, SAP and REST APIs.
+- [DAMS — Drone Analytics Monitoring System](https://dronamaps.com/platforms/dams/): Corridor-Scale AI for highways, with four suites: Under-Construction, Operations & Maintenance, Road Safety and Plantation. It covers monthly change tracking, defect detection (potholes, cracks, edge drops, encroachments), chainage strip charts, SLA billing and a ground-truthing mobile app.
+- [Technology](https://dronamaps.com/technology/): a 4-layer cloud-native pipeline (ingestion, automated QA/QC, reconstruction and analytics, human-in-the-loop delivery), Geo-RCNN spatio-temporal 3D AI, NeRF scene representation, and integrations with ArcGIS, SAP and REST APIs.
 
 ## Capabilities
 
@@ -28,9 +28,20 @@ Key facts:
 
 ## Pages
 
-- [Home](https://dronamaps.com/): overview of DronaMaps, DAMS, capabilities, case studies, about and contact (single-page site)
-- [Careers](https://dronamaps.com/careers.html): open roles in AI, software, GIS, hardware, cybersecurity, project management and operations
-- [Full site text](https://dronamaps.com/llms-full.txt): every section of the website as Markdown
+- [Home](https://dronamaps.com/): overview of DronaMaps, key numbers, capabilities and partners
+- [DAMS Platform](https://dronamaps.com/platforms/dams/): Drone Analytics Monitoring System: suites, throughput, highway lifecycle, features
+- [Highways & Roads](https://dronamaps.com/capabilities/highways/)
+- [Urban](https://dronamaps.com/capabilities/urban/)
+- [Mining](https://dronamaps.com/capabilities/mining/)
+- [Agriculture](https://dronamaps.com/capabilities/agriculture/)
+- [Disaster Management](https://dronamaps.com/capabilities/disaster-management/)
+- [Pipeline & Utilities](https://dronamaps.com/capabilities/pipeline-utilities/)
+- [Technology](https://dronamaps.com/technology/): 4-layer pipeline, Geo-RCNN AI, NeRF, integrations, drone autonomy roadmap
+- [Case Studies](https://dronamaps.com/case-studies/): NHAI, Punjab, COVID-19 command centers, Andhra Pradesh, Ayodhya, utilities and mining
+- [About](https://dronamaps.com/about/): history, leadership, advisors, awards
+- [Careers](https://dronamaps.com/careers.html): open roles with job descriptions and application links
+- [Contact / Book a Demo](https://dronamaps.com/contact/)
+- [Full site text](https://dronamaps.com/llms-full.txt): every page as Markdown
 
 ## Optional
 

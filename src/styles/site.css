@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Moved from the inline <style> in the old index.html */
+html {
+  scroll-behavior: smooth;
+  background-color: #0D0F12;
+  color: #FFFFFF;
+}
+body {
+  margin: 0;
+  background-color: #0D0F12;
+  color: #FFFFFF;
+  overflow-x: hidden;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0D0F12;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2F38;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #155ae5;
+}
+/* Homepage */
+#app {
+  --gutter: max(6vw, (100vw - 1400px) / 2);
+}
+#app header > div:first-child { max-width: none; padding-inline: var(--gutter); }
+#app header > div:first-child > div { height: 84px; }
+#app .brand { font-size: 23px; font-weight: 600; letter-spacing: -.055em; }
+#app header .demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #ffffff8c;
+  border-radius: 30px;
+  padding: 11px 19px;
+  font-size: 14px;
+  font-weight: 500;
+}
+#app header .demo:hover { background: #ffffff24; }
+#app .home-header {
+  position: absolute;
+  width: 100%;
+  background: transparent;
+  backdrop-filter: none;
+  border-color: #ffffff30;
+}
+#app header nav > :is(a, button), #app header #capDropdownContainer > button {
+  color: #fff;
+  font-weight: 500;
+  padding-inline: clamp(8px, 1vw, 20px);
+  background: transparent;
+}
+#app header nav > :is(a, button):hover, #app header #capDropdownContainer > button:hover { color: var(--accent); }
+#app header nav > :is(a, button)[aria-current="page"] { color: var(--accent); }
+.landing { background: var(--paper); color: var(--ink); }
+.landing svg, .demo svg { width: 19px; height: 19px; }
+.panorama {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(660px, 90svh, 960px);
+  padding: 124px var(--gutter) 96px;
+  background: radial-gradient(ellipse at 72% 56%, #102a3b, #08101a 47%, #080b11 80%);
+  color: white;
+}
+.panorama::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, #080b11 3%, #080b11f2 23%, #080b118f 42%, transparent 64%),
+              linear-gradient(0deg, #080b11 0%, transparent 23%, transparent 85%, #080b11ad);
+  pointer-events: none;
+}
+.intro { position: relative; z-index: 2; align-self: flex-start; pointer-events: none; }
+.intro :is(a, button) { pointer-events: auto; }
+.cloud-viewer { position: absolute; inset: 0; }
+.cloud-viewer canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+  cursor: crosshair;
+}
+.cloud-viewer canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.cloud-status {
+  position: absolute;
+  z-index: 2;
+  right: var(--gutter);
+  bottom: 96px;
+  color: #b4c0d3;
+  font-size: 14px;
+  pointer-events: none;
+}
+.cloud-touch-hint { display: none; }
+.cloud-controls:not([hidden]) {
+  position: absolute;
+  z-index: 3;
+  right: var(--gutter);
+  bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px 18px;
+  color: #adbed0;
+  font: 11px/1.5 'JetBrains Mono', monospace;
+}
+.cloud-controls button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #8fc2ff59;
+  border-radius: 20px;
+  color: #e3f0ff;
+  background: #0b1623;
+}
+.cloud-controls button:hover { background: #152c43; }
+.cloud-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (hover: none) {
+  .cloud-pointer-hint { display: none; }
+  .cloud-touch-hint { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud-hover-hint, .cloud-controls button { display: none; }
+}
+.intro h1 {
+  font-size: clamp(48px, 5.75vw, 96px);
+  font-weight: 600;
+  line-height: .99;
+  letter-spacing: -.065em;
+}
+.intro h1 span { color: var(--accent); }
+.intro p { max-width: 495px; margin: 26px 0 34px; color: #f3f6ff; font-size: 18px; line-height: 1.6; }
+.actions, .actions a, .pill, .text-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.actions { gap: 30px; flex-wrap: wrap; }
+.pill { padding: 16px 24px; background: var(--primary); border-radius: 32px; color: white; gap: 20px; }
+.pill:hover { background: var(--primary-hover); }
+.play { display: grid; place-items: center; border-radius: 50%; border: 1px solid #ffffff87; width: 35px; height: 35px; }
+.play svg { width: 13px; fill: currentColor; }
+.actions a:hover { color: var(--accent); }
+.numbers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 48px var(--gutter); background: var(--panel); }
+.numbers div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 9px; }
+.numbers div + div { padding-left: 1.4vw; border-left: 1px solid #2a303b; }
+.numbers dd { font-size: clamp(24px, 2.4vw, 44px); line-height: 1.1; font-weight: 500; letter-spacing: -.06em; }
+.numbers small { font-size: .55em; margin-left: 7px; letter-spacing: -.03em; }
+.numbers dt { color: #b4c0d3; font-size: 14px; }
+.feature { padding: 7vw var(--gutter); }
+.feature { display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; gap: 7vw; }
+.feature iframe, .video-preview { width: 100%; aspect-ratio: 16/9; background: #10151e; border-radius: 12px; }
+.feature p { margin-bottom: 20px; color: #b4c0d3; line-height: 1.65; }
+.landing h2 { font-size: clamp(34px, 3.6vw, 60px); letter-spacing: -.055em; font-weight: 500; line-height: 1.1; margin-bottom: 28px; }
+.feature .overline { font: 12px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .08em; text-decoration: none; }
+.text-link { padding: 8px 0; border-bottom: 1px solid; }
+@media (max-width: 1120px) {
+  #app header > div:first-child { padding-inline: 3vw; }
+  #app header nav > :is(a, button), #app header #capDropdownContainer > button { padding-inline: 7px; font-size: 13px; }
+}
+@media (max-width: 800px) {
+  #app header > div:first-child { padding-inline: var(--gutter); }
+  #app header > div:first-child > div { height: 72px; }
+  #app .brand { font-size: 20px; }
+  .brand img { width: 30px; height: 30px; }
+  #app header .demo { padding: 9px 13px; font-size: 12px; }
+  .demo svg { display: none; }
+  .feature { padding-block: 60px; }
+  .feature { grid-template-columns: 1fr; }
+  .numbers { grid-template-columns: 1fr 1fr; gap: 28px 15px; padding-block: 32px; }
+  .numbers div + div { border: none; padding: 0; }
+  .numbers div:nth-child(4) { order: 1; grid-column: 1 / -1; }
+  .numbers dt { font-size: 12px; }
+  .numbers dd { font-size: clamp(26px, 6.8vw, 36px); }
+  .panorama {
+    --cloud-height: clamp(330px, 77vw, 485px);
+    min-height: 0;
+    padding-block: 112px calc(var(--cloud-height) + 38px);
+    background: radial-gradient(ellipse at 50% 75%, #112d41, #080b11 67%);
+  }
+  .panorama::after {
+    background: linear-gradient(0deg, #080b11 0%, transparent 20%),
+                linear-gradient(180deg, #080b1130 40%, transparent 63%);
+  }
+  .cloud-viewer canvas { inset: auto 0 42px; height: var(--cloud-height); }
+  .cloud-controls:not([hidden]) { right: var(--gutter); left: var(--gutter); bottom: 19px; flex-wrap: wrap; }
+  .cloud-controls button { margin-left: auto; }
+  .intro h1 { font-size: clamp(34px, 9.6vw, 63px); }
+  .intro p { font-size: 16px; margin: 22px 0 30px; }
+  .actions { gap: 18px; }
+  .actions a, .pill { font-size: 13px; gap: 8px; }
+  .pill { padding: 14px 17px; }
+}
+@media (max-width: 380px) {
+  #app header .demo { display: none; }
+  .actions { gap: 10px; }
+  .pill { padding-inline: 12px; }
+}

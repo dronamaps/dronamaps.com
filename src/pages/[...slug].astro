@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { ROUTES } from '../site/app.js';
+
+export function getStaticPaths() {
+  return Object.entries(ROUTES).map(([pageId, path]) => ({
+    params: { slug: path === '/' ? undefined : path.replace(/^\/|\/$/g, '') },
+    props: { pageId },
+  }));
+}
+const { pageId } = Astro.props;
+---
+<Base pageId={pageId} />
