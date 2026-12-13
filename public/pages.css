@@ -120,9 +120,9 @@ main .summary-strip {
 .industry-nav { background: var(--panel); border-color: var(--line); }
 .industry-nav > div { max-width: none; padding-inline: var(--gutter); }
 .industry-nav span { display: none; }
-.industry-nav button { font-size: 14px; font-weight: 500; padding: 10px 16px; }
-.industry-nav button:not([class*="bg-gradient"]) { background: transparent; color: var(--ink); border: none; }
-.industry-nav button:hover { text-decoration: underline; }
+.industry-nav :is(a, button) { display: inline-block; font-size: 14px; font-weight: 500; padding: 10px 16px; }
+.industry-nav :is(a, button):not([class*="bg-gradient"]) { background: transparent; color: var(--ink); border: none; }
+.industry-nav :is(a, button):hover { text-decoration: underline; }
 
 /* Reading surfaces and controls */
 main .py-16, .jobs main section[id] { background: var(--paper); color: var(--ink); border-color: var(--line); }
