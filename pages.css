@@ -67,7 +67,7 @@ body header [class*="text-[#93C5FD]"], body footer [class*="text-[#93C5FD]"] { c
 }
 .page-hero .scene-image[src$="survey-dams.webp"] { object-position: center 20%; }
 @media (min-width: 761px) {
-  .page-hero .scene-image[src$="workstation.png"] {
+  .page-hero .scene-image[src$="workstation.webp"] {
     left: auto;
     width: 66%;
     mask-image: linear-gradient(90deg, transparent, black 32%);
@@ -185,4 +185,10 @@ main .py-16 :is(h2, h3, p, li) { overflow-wrap: anywhere; }
 .survey-metrics dd { margin-top: 6px; font-size: clamp(16px, 1.6vw, 24px); font-weight: 500; letter-spacing: -.035em; }
 @media (max-width: 900px) {
   .survey-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 18px; }
+}
+
+/* Touch devices: give footer links a comfortable tap target (~40px). */
+@media (hover: none) {
+  footer li > :is(a, button) { display: inline-block; padding-block: 8px; }
+  footer ul.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0; }
 }

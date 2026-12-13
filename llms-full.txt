@@ -1,0 +1,1336 @@
+# DronaMaps — full site text
+
+> Corridor-Scale AI and Spatial AI for infrastructure. This file contains the text of every section of https://dronamaps.com/ in plain Markdown, for LLMs and AI agents. Summary: https://dronamaps.com/llms.txt. Contact: info@dronamaps.com.
+
+
+---
+
+# Home
+
+Spatial AI that turns drone imagery into centimeter-accurate 3D maps, so teams can inspect every kilometer of a corridor and track change month over month.
+
+Mapped in 3D
+400,000+ km
+
+Highways scanned monthly
+25,000+ km
+
+Road feature classes tracked
+120+
+
+Annotated geospatial AI data library
+Petabyte-scale
+
+Drone pilots across 19+ states
+2,000+
+
+Executive overview
+
+### Corridor-scale 3D mapping across India
+
+DronaMaps scans over 25,000 km of national highways every month at 1–5 cm per pixel. The Drone Analytics Monitoring System (DAMS) compares surveys of the same road over time. DAMS locates cracks, potholes and missing assets so teams can prioritise repairs and verify completed work.
+
+Built on research from Johns Hopkins University, DAMS is deployed through a joint venture with KPMG. The platform received the 2025 National e-Governance Gold Award. DronaMaps has also been recognised by Forbes 30 Under 30.
+
+The Infrastructure Gap
+
+### The Problem We Solve
+
+Legacy manual audits and offline drone files leave massive infrastructure networks blind to safety risks and escalating costs.
+
+Up to 50%
+
+#### Undetected Issues
+
+Over 70% of infrastructure audits still rely on manual processes (Deloitte, 2022); up to 50% of defects go undetected, increasing road safety risks (World Bank, 2021).
+
+30+ Days
+
+#### Delayed Reporting
+
+Most reports reflect data that is 30+ days old, delaying corrective action and obscuring real-time on-ground construction status (McKinsey, 2023).
+
+20–30%
+
+#### Cost Overruns & Offline Silos
+
+Reactive monitoring drives 20–30% cost overruns (McKinsey/PwC); massive drone datasets often live offline on drives/DVDs with disconnected software.
+
+Multi-Sector Capabilities
+
+### Geospatial AI Across Six Core Verticals
+
+Select any vertical to explore dedicated 3D mapping workflows, AI analytics, and national deployments.
+
+01
+
+#### Highways & Roads
+
+Corridor-scale 3D mapping, 120+ AI features & monthly O&M analytics.
+
+400,000+ km Mapped
+
+02
+
+#### Urban
+
+City-scale 3D Digital Twins, property tax, ULBs & Smart Cities.
+
+165+ ULBs & 16 AMRUT Towns
+
+03
+
+#### Mining
+
+Centimeter-accurate Cut & Fill volumetrics & pit compliance.
+
+6M+ m³ Pit Volume Tracked
+
+04
+
+#### Agriculture
+
+Precision plant health (VARI), Mandi mapping & Rural DSS.
+
+110+ Mandis & 15k Secretariats
+
+05
+
+#### Disaster Management
+
+DEM/DSM flood simulation, evacuation routing & public health.
+
+133 Districts / 7 States
+
+06
+
+#### Pipeline & Utilities
+
+Water/sewage alignment, junction elevation & utility pole AI.
+
+81+ Villages & Metro Grids
+
+Trusted By National Authorities, Enterprises & Strategic Partners
+
+### Powering India's Most Critical Public & Private Infrastructure
+
+NHAI
+
+MoRTH
+
+NHIDCL
+
+BRO (Border Roads Organisation)
+
+KPMG
+
+Google Cloud
+
+SAP
+
+Larsen & Toubro
+
+Reliance
+
+GIZ
+
+NDRF
+
+Indian Army
+
+Indian Navy
+
+Govt. of Punjab
+
+Govt. of Andhra Pradesh
+
+Govt. of Meghalaya
+
+Govt. of Rajasthan
+
+UP Jal Nigam
+
+---
+
+# DAMS — Drone Analytics Monitoring System
+
+DAMS • JV with KPMG
+
+
+Centimeter-level AI decision intelligence from 3D drone data across India's
+national highways — deployed at national production scale and honored with the
+2025 Gold National e-Governance Award .
+
+4 Core AI Analytics Suites
+
+### Purpose-Built Deep Learning for Every Highway Stage
+
+Select a suite to see which features it tracks.
+
+Under-Construction (UC)
+
+Operations & Maintenance (O&M)
+
+Road Safety (RS)
+
+Plantation (PL) Asset Tracking
+
+#### Under-Construction (UC)
+
+Consolidated chainage-level command center for monitoring highway construction progress against contractual targets with monthly side-by-side change tracking.
+
+Physical & Structural Milestones
+
+##### Physical Progress Layers
+
+Wearing Course completion (LHS / RHS)
+
+Base Course achievement tracking
+
+Earth Works & grading verification
+
+Construction Not Started stretches
+
+##### Structure Progress Tracking
+
+Toll Plazas & Bus/Truck Bays
+
+Major & Minor Bridges
+
+Culverts & Flyovers
+
+ROBs / RUBs & VUPs
+
+##### Command Center Capabilities
+
+Chainage-level strip chart visualizations
+
+Monthly change tracking & regression alerts
+
+BIM & CAD alignment overlay integration
+
+Right of Way (ROW) & Encroachment detection
+
+Digitized road asset inventory database
+
+Live Production Scale
+
+### Monthly Highway Pipeline Throughput & Suite Coverage
+
+Hyperscale adaptive architecture ingesting, quality-checking, reconstructing, and publishing 25,000+ km of highway analytics every month.
+
+#### Monthly Corridor Processing Pipeline (km)
+
+Uploaded → QC Passed → 3D Reconstructed → Published
+
+#### Analyzed Highway Length by AI Suite (km)
+
+Multi-suite extraction from a single standardized drone flight
+
+End-to-End Highway Lifecycle
+
+### From Planning to Pavement
+
+One continuous 3D geospatial backbone supporting every phase of highway delivery and asset monetization.
+
+PHASE 01
+
+Planning & DPR Stage
+
+PHASE 02
+
+Land Acquisition & Preparation
+
+PHASE 03
+
+Under Construction
+
+PHASE 04
+
+Pre-Completion (PCOD) / Pre-Acquisition
+
+PHASE 05
+
+Operations & Maintenance
+
+PHASE 06
+
+Monitoring & Cost Optimization
+
+Phase 01 Focus
+
+#### Planning & DPR Stage
+
+Generate high-resolution 3D maps and spatial insights for corridor alignment, feasibility, and design validation to support Detailed Project Reports (DPR).
+
+Platform Capabilities
+
+### Multi-View Command Center Features
+
+#### 2D Orthomosaics (1–5 cm/pixel)
+
+10x higher resolution than 30–60 cm/pixel satellite imagery, delivering 20% lower error on physical asset identification.
+
+#### 3D Map View & Parametric Tools
+
+Opens at the exact 2D coordinates selected with direct horizontal, vertical, and volumetric measurement tools.
+
+#### Side-by-Side Monthly Change Tracking
+
+Compare consecutive survey cycles synchronously to verify construction progress, defect rectification, or encroachments.
+
+#### Geotagged Image Run-Through
+
+Drill down from any map POI directly into raw high-resolution geotagged drone imagery for indisputable visual evidence.
+
+#### Real-Time POI Editing & SLA Billing
+
+Add, modify, or approve AI-detected POIs in real time; auto-generate strip charts, executive reports, and SLA billing logs.
+
+#### On-Ground Ground-Truthing App
+
+Geofenced (~50m) mobile application for Project Directors and field teams to verify defects, plantations, and encroachments.
+
+---
+
+# Capability: Highways & Roads
+
+Corridor-Scale Infrastructure
+
+
+Corridor-scale 3D mapping and recurring monthly analytics across National Highways, Expressways, State Highways, District Roads, Rural Link Roads (PMGSY), and Strategic/Border Roads.
+
+400,000+ km
+
+3D Portfolio Mapped
+
+25,000+ km
+
+Monthly Scan Cadence
+
+120+ Classes
+
+AI Feature Classes
+
+19+ States
+
+Active State Ops
+
+Capabilities:
+
+Highways & Roads
+
+Urban
+
+Mining
+
+Agriculture
+
+Disaster Management
+
+Pipeline & Utilities
+
+Geospatial & AI Capabilities
+
+### How DronaMaps Solves Highways & Roads
+
+#### Full DAMS Lifecycle Monitoring
+
+End-to-end coverage across DPR, Land Acquisition, Under Construction, PCOD, Operations & Maintenance, and recurring Cost Optimization.
+
+#### 120+ AI-Extracted Highway Features
+
+Automated detection of potholes, centimeter-scale cracks, raveling, edge drops, crash barriers, encroachments, median openings, road safety geometry, and median/avenue plantations.
+
+#### Surface & Volumetric Intelligence
+
+Longitudinal elevation profiles, road surface type classification (Bitumen / PCC), pothole volumetric repair cost estimation, and SLA-driven contractor management.
+
+Monthly Scans
+25,000+ km
+
+Potholes Inspected (PRMS)
+33,400
+
+Volumetric Estimate
+18,090 m³
+
+Rural Link Roads
+65,000 km
+
+Field-Proven Execution
+
+### Proven Deployments
+
+#### NHAI Nationwide Monthly Deployment (DAMS)
+
+25,000+ km scanned every month, 400,000+ km 3D portfolio across 19+ states, 140,000+ O&M defects pushed via API, winner of the 2025 Gold National e-Governance Award.
+
+#### Punjab Road Management System
+
+341+ km road network tracked with 33,400+ potholes inspected, 18,090 m³ volumetric analysis, surface classification, and repair cost estimation.
+
+#### Punjab Mandi Board & PWD Rural Link Roads
+
+65,000 km of rural link roads digitized with field workforce coordination and multi-tier approval workflows.
+
+#### Deploy DronaMaps for Your Highways & Roads Mandate
+
+Speak with our geospatial architects for a customized pilot or state-wide rollout.
+
+Book a Demo
+
+---
+
+# Capability: Urban
+
+Smart Cities & ULBs
+
+
+Lightweight, browser-accessible city-scale 3D Digital Twins and Command & Control Centers for Smart Cities, Urban Local Bodies (ULBs), Municipal Corporations, and Development Authorities — without heavy, inaccessible LiDAR files.
+
+14+ Classes
+
+AI Urban Features
+
+165 ULBs
+
+ULBs Digitized (Punjab)
+
+16 Towns
+
+AMRUT Towns Mapped
+
+100,000+
+
+Slum Properties Mapped
+
+Capabilities:
+
+Highways & Roads
+
+Urban
+
+Mining
+
+Agriculture
+
+Disaster Management
+
+Pipeline & Utilities
+
+Geospatial & AI Capabilities
+
+### How DronaMaps Solves Urban
+
+#### AI Asset Geotagging (14+ Features)
+
+Deep learning extraction of buildings, footprints, floor counts, roads, footpaths, trees, manholes, empty plots, open/constructed areas, and Land Use Land Cover (LULC) patterns.
+
+#### Property Tax Assessments
+
+Verifiable plot boundaries and built-up area measurements on 1–5 cm/pixel drone base maps integrated with payment history to pinpoint tax defaulters and boost municipal revenue.
+
+#### IoT, Sensor & VR Integration
+
+Live geospatial integration with city CCTV cameras, traffic feeds, parking sensors, telecom tracking (CDR/VLR), and VR city-development showcases.
+
+#### Waste, Slum Rehabilitation & Construction Tracking
+
+Solid waste & wastewater risk-zone mapping, manhole condition tracking, educational infrastructure mapping, Mandi mapping, and multi-cycle construction change tracking.
+
+Properties Mapped
+61,075
+
+Proprietary Rights
+12,000 Approved
+
+Line Departments
+52 Integrated
+
+Asset ID Error Reduction
+-20% vs Satellite
+
+Field-Proven Execution
+
+### Proven Deployments
+
+#### Punjab Property Tax Command Center
+
+Drone-based tax mapping across Hoshiarpur (61,075 properties), Patiala, Amritsar, Khanna, Sultanpur Lodhi, and Jalandhar; 2,500+ properties saw immediate tax collection lift.
+
+#### Basera Slum Development & 16 AMRUT Towns
+
+186 slum sites & 100k+ properties mapped with 12,000 proprietary rights approved; unified GIS geodatabase across 165 ULBs shared with 52 line departments.
+
+#### Sagar & Faridabad Smart Cities, BBMP & Karjat
+
+Smart City 14-feature digital twins (Sagar, Faridabad), BBMP Bangalore property survey, Jio Institute Karjat construction change tracking, and Haryana Educational Infrastructure Mapping.
+
+#### Deploy DronaMaps for Your Urban Mandate
+
+Speak with our geospatial architects for a customized pilot or state-wide rollout.
+
+Book a Demo
+
+---
+
+# Capability: Mining
+
+Volumetric Intelligence
+
+
+Centimeter-accurate 3D volumetric analytics, multi-phase Cut & Fill tracking, and regulatory boundary compliance dashboards for open-pit mines and mineral stockpiles.
+
+6.05M+ m³
+
+Pit 1 Fill Tracked
+
+427,158 m³
+
+Stockpile 1 Cut
+
+1–5 cm/px
+
+Resolution Accuracy
+
+Pit / Bench / Long.
+
+Profile Views
+
+Capabilities:
+
+Highways & Roads
+
+Urban
+
+Mining
+
+Agriculture
+
+Disaster Management
+
+Pipeline & Utilities
+
+Geospatial & AI Capabilities
+
+### How DronaMaps Solves Mining
+
+#### Volumetric Tracking & Yield Assessment
+
+Automated Cut & Fill volume calculations across multiple mining phases, pits, and mineral stockpiles to forecast expected yields and prevent pilferage.
+
+#### Geospatial Terrain Profiles
+
+Interactive cross-section profiles (Pit 1, Pit 2, Pit 3), longitudinal elevation profiles, and bench geometry profiles directly in the browser.
+
+#### Sanctioned Area Compliance & Utility Mapping
+
+Continuous comparison of sanctioned mining lease area (hectares) against total active mining footprint to flag boundary deviations, paired with site utility mapping.
+
+Pit 1 Fill Volume
+6,053,440 m³
+
+Stockpile 1 Cut
+427,158 m³
+
+Sanctioned Area
+34.359 Ha
+
+Total Active Area
+39.154 Ha
+
+DronaMaps Mining — 3D Volumetric & Stockpile Analytics
+
+HD • 3D Mining Telemetry
+
+Field-Proven Execution
+
+### Proven Deployments
+
+#### Bakhrija Mining Dashboard (Phase 1 & Phase 2)
+
+Multi-pit fill tracking exceeding 6,053,440 m³ (Pit 1), 303,144 m³ (Pit 2), and 283,561 m³ (Pit 3), alongside stockpile cut analytics (427k+ m³) and sanctioned (34.36 Ha) vs. active (39.15 Ha) compliance monitoring.
+
+#### Deploy DronaMaps for Your Mining Mandate
+
+Speak with our geospatial architects for a customized pilot or state-wide rollout.
+
+Book a Demo
+
+---
+
+# Capability: Agriculture
+
+Precision Agri & Rural DSS
+
+
+Precision agriculture and rural ecosystem intelligence combining high-resolution drone orthomosaics, Digital Surface Models (DSM), VARI vegetation analytics, and state-wide Rural Governance Decision Support Systems.
+
+110+ Mandis
+
+Mandis Digitized
+
+15,001
+
+Secretariats Tracked
+
+247,422
+
+Volunteers Monitored
+
+1.92M+
+
+Citizen Requests
+
+Capabilities:
+
+Highways & Roads
+
+Urban
+
+Mining
+
+Agriculture
+
+Disaster Management
+
+Pipeline & Utilities
+
+Geospatial & AI Capabilities
+
+### How DronaMaps Solves Agriculture
+
+#### Plant Count & Health Monitoring
+
+Automated tree and crop counting, canopy elevation & height measurement, and vegetation vigor assessment using the Visible Atmospherically Resistant Index (VARI).
+
+#### Pest & Disease Identification
+
+Early anomaly detection across large agricultural tracts to guide targeted agronomic intervention and optimize yield outcomes.
+
+#### Mandi Mapping & Rural Governance DSS
+
+Geotagging Mandi locations and boundaries, monitoring food/civil supplies and welfare schemes, and Smart Village asset mapping (Anganwadis, clinics, schools, water tanks, and Panchayat/Secretariat workforce tracking).
+
+Health Index
+VARI Spectral
+
+Mandis Mapped
+110 Locations
+
+AP Secretariats
+15,001 Active
+
+Service Requests
+1.92M+ SLA
+
+Field-Proven Execution
+
+### Proven Deployments
+
+#### Punjab Mandi Board Digitization
+
+110 Mandis digitized and overlaid on high-resolution maps alongside 65,000 km of rural link roads; 400 field officers trained.
+
+#### Andhra Pradesh Gram & Ward Sachivalayam (GSWS)
+
+Decision Support System tracking 15,001 secretariats, 97,667 employees, 247,422 volunteers, and 1.92M+ citizen service requests with granular SLA accountability.
+
+#### Meghalaya Food & Civil Supply & Precision Agri
+
+State-wide food & civil supply inventory dashboards (wheat, rice, milk, fuel) and VARI-based precision agriculture health analytics.
+
+#### Deploy DronaMaps for Your Agriculture Mandate
+
+Speak with our geospatial architects for a customized pilot or state-wide rollout.
+
+Book a Demo
+
+---
+
+# Capability: Disaster Management
+
+Preparedness, Flood & Health
+
+
+End-to-end disaster preparedness, centimeter-level flood simulation, rapid post-disaster damage assessment, public health outbreak tracking, and real-time emergency response coordination.
+
+133 Districts
+
+COVID-19 Footprint
+
+7 States
+
+States Deployed
+
+83,586
+
+RRT Field Visits
+
+26.46 m
+
+Ghat Depth Modeled
+
+Capabilities:
+
+Highways & Roads
+
+Urban
+
+Mining
+
+Agriculture
+
+Disaster Management
+
+Pipeline & Utilities
+
+Geospatial & AI Capabilities
+
+### How DronaMaps Solves Disaster Management
+
+#### Flood Mitigation & DEM/DSM Simulation
+
+Centimeter-level topography modeling that accounts for urban temporary settlements (missed by satellite imagery) to predict water-logged zones and simulate water accumulation and depth.
+
+#### Damage Assessment & Evacuation Routing
+
+Time-series 3D change tracking to pinpoint worst-hit zones, compute exit/approach routes with parametric road widths, and identify highest rooftop vantage points and Line-of-Sight for security & CCTV/drone deployments.
+
+#### Geolocated Response & First Responder App
+
+Live GPS tracking of ambulances, RRTs, hospitals, helipads, and relief distribution centers synced with customizable First Responder mobile apps and live drone video feeds.
+
+#### Public Health & Epidemiology
+
+Outbreak tracking (COVID-19, Malaria, H1N1, Swine Flu, HIV/AIDS), patient & contact tracing, containment zone definition, transmission dynamics analytics, hospital bed tracking, and vaccination drive management.
+
+Max Ghat Depth
+26.46 m
+
+RRT Visits Tracked
+83,586
+
+Helpline Calls
+58,835
+
+Health Workers
+100,000+ ASHA/RRT
+
+Field-Proven Execution
+
+### Proven Deployments
+
+#### COVID-19 Command & Control Centers (7 States)
+
+Deployed across 113–133 districts in Punjab, Rajasthan, Chhattisgarh, UP, Andhra Pradesh, and Meghalaya; 83,586 RRT visits, 58,835 helpline calls, and 100,000+ ASHA/RRT workers enabled.
+
+#### Ayodhya 3D Map & Lucknow Urban Flood Model
+
+First city-scale 3D map of Ayodhya for security, evacuation, and Ghat depth/elevation modeling (up to 26.46m), plus Lucknow Urban Flood DEM/DSM simulation.
+
+#### NDRF Uttarakhand Disaster Management
+
+Rapid aerial mapping, washout/damage assessment, and snow/flood change detection supporting National Disaster Response Force operations.
+
+#### Deploy DronaMaps for Your Disaster Management Mandate
+
+Speak with our geospatial architects for a customized pilot or state-wide rollout.
+
+Book a Demo
+
+---
+
+# Capability: Pipeline & Utilities
+
+Water, Sewage & Power Networks
+
+
+High-precision aerial surveying, road network extraction, and centimeter-accurate junction elevation profiling to plan, overlay, and monitor water, sewage, power, and municipal utility networks.
+
+81 Villages
+
+Villages Mapped
+
+1–5 cm/px
+
+Base Map Resolution
+
+304+ / Zone
+
+Manholes Audited
+
+3 Pole Types
+
+Utility Pole AI
+
+Capabilities:
+
+Highways & Roads
+
+Urban
+
+Mining
+
+Agriculture
+
+Disaster Management
+
+Pipeline & Utilities
+
+Geospatial & AI Capabilities
+
+### How DronaMaps Solves Pipeline & Utilities
+
+#### Water & Sewage Pipeline Planning
+
+Overlaying existing utility CAD/GIS layouts onto 1–5 cm/pixel drone base maps to optimize alignment and placement of new water supply and sewage pipelines.
+
+#### Road Network & Junction Elevation Profiling
+
+Automated road network detection paired with centimeter-accurate junction elevation profiles and DEM/DSM contours for gravity-fed drainage and sewage engineering.
+
+#### Utility Asset Geotagging
+
+AI identification and classification of utility poles (electric poles, light poles, dual poles), power lines, manholes (leakage vs. good condition), rainwater harvesting (RWH) pits, trees, and surface types (tile vs. paved roads).
+
+Villages Mapped (MP-UP)
+81 Villages
+
+Elevation Range
+124.2 – 125.8 m
+
+Surface Breakdown
+90.7% Tile / 9.3% Paved
+
+Utility Poles AI
+Electric / Light / Dual
+
+Field-Proven Execution
+
+### Proven Deployments
+
+#### UP Jal Nigam Pey Jal II & Faizullaganj Survey (Lucknow)
+
+2D/3D pipeline survey with automated road network detection, junction elevation profiles, surface-type breakdown (tile vs. paved), and interactive measurement tools.
+
+#### MP–UP Border Rural Water Pipeline Mapping
+
+81 villages mapped via drones along the Madhya Pradesh–Uttar Pradesh border for optimized rural water pipeline placement.
+
+#### Faridabad & Sagar Smart City Utility Grids
+
+Geotagged utility pole distribution (electric, light, dual poles), RWH pits, manhole leakage inspection, and drainage elevation modeling.
+
+#### Deploy DronaMaps for Your Pipeline & Utilities Mandate
+
+Speak with our geospatial architects for a customized pilot or state-wide rollout.
+
+Book a Demo
+
+---
+
+# Technology
+
+Deep-Tech Architecture
+
+
+From autoscaling containerized photogrammetry to 60+ proprietary Geo-RCNN models and
+spatio-temporal NeRF pipelines — engineered to process India's entire road and
+urban infrastructure at hyperscale.
+
+End-to-End Automated Pipeline
+
+### 4-Layer Cloud-Native Geospatial Architecture
+
+Click any architecture layer to inspect its automated orchestration components.
+
+LAYER 01
+
+Primary Monitoring & Ingestion
+
+LAYER 02
+
+Automated QA/QC Engine
+
+LAYER 03
+
+Data Reconstruction & Analytics Engine
+
+LAYER 04
+
+Human-in-the-Loop & Enterprise Delivery
+
+#### Layer 01: Primary Monitoring & Ingestion
+
+1
+
+Drone Service Provider Fleet (5 m/s, 40m altitude)
+
+2
+
+Multi-Modal Inputs: NSV Video, 360° Images, IoT/Sensors, CCTV, Dashcams
+
+3
+
+Telecom CDR/VLR, Mobile Apps & CAD/GIS/MIS via Secure Tunnel
+
+Proprietary Deep Learning
+
+### Geo-RCNN & Spatio-Temporal 3D AI Pipeline
+
+40–60+ in-house Geo-RCNN models trained on petabyte-scale manually annotated imagery to align historical frames (t-1, t-2, t-3) and extract queryable 3D semantics.
+
+1. Map Input
+
+Multi-band Orthomosaics & Rectified Aerial Frames
+
+2. Featurizer
+
+RegNets + BiFPNs Multi-Scale Feature Extraction
+
+3. Spatial Attention
+
+Multi-Image Query Embedding & Spatial Query
+
+4. Spatio-Temporal
+
+Trajectory & Ambient Frame Alignment (t-1, t-2, t-3)
+
+5. Deconvolution
+
+Dense Volumetric & Surface Feature Upsampling
+
+6. Multi-Head Outputs
+
+Surface Geometry, Volume Occupancy, NeRF State & Queryable MLP
+
+Surface Outputs
+
+Road Surface Geometry
+
+Road Surface Semantics
+
+Volume Outputs
+
+Occupancy & Occupancy Flow
+
+Sub-Voxel Occupancy & 3D Semantics
+
+NeRF State
+
+Continuous Neural Radiance 3D Scene Representation
+
+Queryable Outputs (x,y,z)
+
+MLP Occupancy Probability
+
+MLP 3D Semantic Labels
+
+Next-Gen Interfaces
+
+### Immersive Command Centers, Gen AI & Enterprise APIs
+
+#### Text-to-Speech Gen AI Co-Pilots
+
+Voice-enabled AI strategy co-pilots trainable on any enterprise geospatial or MIS
+dataset, enabling decision makers to query corridor metrics conversationally.
+
+#### Synthetic Data & VR Digital Twins
+
+Generative AI pipelines for augmenting edge-case training datasets, paired with
+VR/Metaverse Digital Twin layers for immersive city and highway walkthroughs.
+
+#### Seamless Enterprise Integrations
+
+Native connectors for ArcGIS, SAP, mSeva ,
+and open REST APIs — deployable on-cloud or on-premise for strict GovTech security.
+
+Autonomy Roadmap
+
+### The 5 Stages of Drone Autonomy
+
+Moving the industry from manual hardware tools to fully autonomous Drone-as-a-Service.
+
+Stage 1
+
+Autonomous Flight
+
+On-Site In-the-Loop
+
+Stage 2
+
+Autonomous Workflow
+
+On-Site On-the-Loop
+
+Stage 3
+
+Autonomous Operations
+
+Remote 1:1
+
+Stage 4
+
+Multi-Drone Missions
+
+Remote 1:Many
+
+Stage 5
+
+Autonomous Drone-as-a-Service
+
+Remote Many:Many
+
+Stage 5
+
+Remote Many:Many
+
+#### Autonomous Drone-as-a-Service
+
+DronaMaps vision: Edge compute, self-uploading fleets, and AI-parsed enterprise decision dashboards.
+
+---
+
+# Case Studies
+
+Verified Production Impact
+
+
+From India's entire National Highway corridor network to state-wide urban
+governance, disaster response, and public health deployments.
+
+Highways
+
+Urban & ULB
+
+Governance
+
+Disaster & Health
+
+Utilities & Mining
+
+Highways
+
+Pan-India (19+ States)
+
+#### NHAI — National Highway Drone Analytics (DAMS)
+
+2025 Gold National e-Governance Award
+
+Deployed in a joint venture with KPMG at national production scale — India’s largest production AI use case in the B2G sector.
+
+25,000+ km scanned monthly
+
+400,000+ km 3D portfolio mapped
+
+120+ highway feature classes tracked
+
+140,000+ O&M defects pushed via API
+
+Urban & ULB
+
+Punjab (165 ULBs & 16 AMRUT Towns)
+
+#### Punjab State-Wide Digital Governance & Property Tax
+
+52 Line Departments Integrated
+
+Unified GIS geodatabase powering drone-based property tax collections (Hoshiarpur 61,075 properties, Patiala, Amritsar, Khanna, Sultanpur Lodhi, Jalandhar), Basera Slum Development, and Punjab Mandi Board.
+
+2,500+ properties saw immediate tax lift
+
+186 slum sites & 12,000 rights approved
+
+65,000 km rural link roads & 110 Mandis
+
+400+ municipal & field officers trained
+
+Disaster & Health
+
+7 States (113–133 Districts)
+
+#### COVID-19 Command & Control Center
+
+Population-Scale Epidemiology
+
+Rapidly deployed across Punjab (punjab.corona.gov.in), Rajasthan, Chhattisgarh, Uttar Pradesh, Andhra Pradesh, and Meghalaya for localized tracking, containment, and resource mobilization.
+
+83,586 Rapid Response Team visits
+
+58,835 helpline calls integrated
+
+200+ epidemiologists trained
+
+100,000+ ASHA & RRT workers enabled
+
+Governance
+
+Andhra Pradesh (Statewide)
+
+#### Andhra Pradesh Gram & Ward Sachivalayam (GSWS)
+
+SLA Accountability DSS
+
+Real-time administrative Decision Support System enabling district-to-secretariat filtering across welfare schemes, workforce attendance, and SLA bottlenecks.
+
+15,001 secretariats monitored
+
+97,667 secretariat employees tracked
+
+247,422 field volunteers tracked
+
+1.92M+ citizen service requests
+
+Urban & ULB
+
+Ayodhya, Sagar, Faridabad, Bengaluru, Karjat
+
+#### Ayodhya 3D Map & Smart City Deployments
+
+City-Scale 3D Digital Twins
+
+First city-scale 3D map of Ayodhya (security, evacuation, Ghat depth/elevation modeling up to 26.46m), alongside Sagar & Faridabad Smart Cities, BBMP Bengaluru property survey, and Jio Institute Karjat.
+
+1–5 cm/pixel 3D city reconstructions
+
+14+ urban AI features geotagged
+
+26.46 m Ghat depth elevation analysis
+
+IoT, CCTV & construction change tracking
+
+Utilities & Mining
+
+UP, MP, Uttarakhand, Meghalaya, Haryana
+
+#### Water, Flood, Mining & Education Deployments
+
+Multi-Sector Geospatial Impact
+
+UP Jal Nigam Pey Jal II & Lucknow Urban Flood Model, 81 villages pipeline mapping (MP-UP border), NDRF Uttarakhand disaster management, Bakhrija Mining volumetrics, Meghalaya Civil Supply, and Haryana Education mapping.
+
+6M+ m³ Bakhrija pit fill tracked
+
+81 villages mapped for rural pipelines
+
+NDRF Uttarakhand disaster assessment
+
+Meghalaya civil supply & Haryana colleges
+
+Government Endorsements
+
+### Executive Testimonials
+
+&ldquo;DronaMaps has worked across departments to develop over a hundred web applications spanning multiple functionalities like Mandis, Road Management, Property Taxes for Urban Local bodies, COVID-19 etc.&rdquo;
+
+Senior Executive, Department of Governance Reforms & Public Grievances, Punjab
+
+&ldquo;The goal of the creation of one GIS database with integrated master plans is to ensure that the present and future of the state is captured in a standardised database. Geotagged images, property data, and payment history has helped in identification of tax defaulters, highlighting properties where areas do not corroborate with observations on the ground.&rdquo;
+
+Senior Executive, Punjab Municipal Infrastructure Development Company (PMIDC)
+
+Published Government Compendium • Chapter 12
+
+#### &ldquo;A Novel Approach to Power Decision Making in Governance Using UAVs,
+Artificial Intelligence, and Geospatial Analytics in Dynamically Updating
+Geodatabases&rdquo;
+
+Published in the DARPG (Department of
+Administrative Reforms & Public Grievances) Compendium of e-Governance
+Initiatives, co-authored with the Department of Governance Reforms, Government of
+Punjab.
+
+DARPG • e-Governance Compendium
+
+---
+
+# About DronaMaps
+
+Mapping With A Purpose
+
+
+Built on research from Johns Hopkins University ,
+registered in Indore (Madhya Pradesh), and incubated at
+NASSCOM CoE Gurugram (IoT & AI) , DronaMaps
+is a deep-tech geospatial AI company closing the gap between physical infrastructure and
+actionable ground intelligence through 1–5 cm/pixel 3D drone mapping.
+
+Our Journey
+
+### Company Milestones (2016 – 2026)
+
+2016
+
+#### Foundation & Ayodhya 3D
+
+Inception of Command & Control Center architecture and delivery of Ayodhya’s first city-scale 3D map.
+
+2018
+
+#### AI Mother Database
+
+Created foundational geospatial AI training library spanning 600 sq. km across 14 cities and 200 villages.
+
+2020
+
+#### 7-State Governance & Grants
+
+Deployed COVID-19 Command Centers across 7 states, Punjab GIS rollout, NDRF Uttarakhand, and MeitY & ACT Grants (with Lightspeed).
+
+2022–2024
+
+#### Enterprise & NHAI DAMS
+
+Scaled across Reliance, L&T, Indian Army/Navy, GIZ, formed KPMG JV, and launched NHAI DAMS nationwide.
+
+2025–2026
+
+#### National AI Scale
+
+400,000+ km 3D portfolio, 25,000+ km/month, 2025 Gold National e-Governance Award, and international highway pilots.
+
+Leadership & Advisory
+
+### Global Vision with Strong Indian Roots
+
+US
+
+#### Utkarsh Singh
+
+Founder & CEO
+
+Forbes 30 Under 30 • BS Computer Science, Johns Hopkins University
+
+PG
+
+#### Poonam Gupta
+
+Chief Business Officer (CBO)
+
+MBA, Narsee Monjee Institute of Management and Sciences • Delhi University
+
+#### Academic & Strategic Advisors
+
+LA
+
+Lawrence Aronhime
+
+Director, International Programs
+
+Johns Hopkins University
+
+MK
+
+Michael Kazhdan
+
+Professor, Computer Science
+
+Johns Hopkins University
+
+National & Global Recognition
+
+### Awards & Recognitions
+
+2025 Gold National e-Governance Award
+
+Government of India (DAMS)
+
+Forbes 30 Under 30 Asia
+
+Contribution to Artificial Intelligence
+
+NASSCOM Product of the Year (’17)
+
+NASSCOM Product Conclave
+
+NASSCOM Emerge 50 Awards
+
+Strategic Sector
+
+Outstanding Geospatial Innovation (’18)
+
+Esri User Conference
+
+Economic Times Innovation Award
+
+Contribution to Artificial Intelligence
+
+Startup India National Award Finalist
+
+DPIIT, Ministry of Commerce & Industry
+
+Outstanding Recent Graduate
+
+Johns Hopkins University
+
+Startup of the Year (’19)
+
+BusinessWorld
+
+Young Achiever / Startup of the Year (’19)
+
+ASSOCHAM India
+
+Startup of the Year (’19)
+
+Asia Pacific Week, Berlin
+
+---
+
+# Contact
+
+Enterprise & Government Inquiries
+
+
+Connect with our enterprise team for corridor-scale deployments, DAMS walkthroughs, or media and investor inquiries.
+
+Enterprise / Gov Demo
+
+Drone Service Provider (DSP)
+
+General / Media / Investor
+
+Leave this field empty
+
+Full Name *
+
+Organization / Department *
+
+Capability of Interest *
+
+DAMS Platform (Drone Analytics Monitoring System)
+Highways & Roads
+Urban
+Mining
+Agriculture
+Disaster Management
+Pipeline & Utilities
+
+Estimated Project Scale (km or sq. km)
+
+Work Email *
+
+Phone
+
+Project Requirements & Message *
+
+Your details go to our team at info@dronamaps.com and are used only to respond to this inquiry.
+
+We couldn't send your inquiry. Please try again, or email
+info@dronamaps.com directly.
+
+#### Write to us
+
+Sales, government partnerships, DSP onboarding, media and investor relations all reach our team through one inbox.
+
+info@dronamaps.com
+
+Footprint
+
+DronaMaps Private Limited
+
+Registered Office: 521, Sai Kripa Colony, Near Bombay Hospital, Indore(M.P.) - 452010.
+
+Corporate Office: Unit 311, DLF Tower B, Jasola, New Delhi - 110025.
