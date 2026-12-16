@@ -173,14 +173,11 @@
     };
   }
 
-  let motionPaused = false;
 
   window.mountPointCloud = (viewer) => {
     if (!viewer) return;
     const canvas = viewer.querySelector('canvas');
     const status = viewer.querySelector('.cloud-status');
-    const controls = viewer.querySelector('.cloud-controls');
-    const motionButton = viewer.querySelector('[data-cloud-motion]');
     const gl = canvas.getContext('webgl', { antialias: false });
     if (!gl) {
       status.textContent = 'This browser could not start the 3D viewer.';
@@ -219,7 +216,7 @@
       if (canvas.width !== width) canvas.width = width;
       if (canvas.height !== height) canvas.height = height;
 
-      const ambientMotion = !motionPaused && !reducedMotion.matches;
+      const ambientMotion = !reducedMotion.matches;
       if (ambientMotion && previousFrameTime !== undefined) sceneTime += Math.min(time - previousFrameTime, 40) / 1000;
       previousFrameTime = ambientMotion ? time : undefined;
       const moving = !reducedMotion.matches && (Math.abs(targetYaw - yaw) + Math.abs(targetPitch - pitch) > 0.001);
@@ -246,16 +243,6 @@
     compact.addEventListener('change', requestDraw, options);
     document.addEventListener('visibilitychange', () => {
       previousFrameTime = undefined;
-      requestDraw();
-    }, options);
-
-    function updateMotionButton() {
-      motionButton.textContent = motionPaused ? 'Resume motion' : 'Pause motion';
-    }
-    updateMotionButton();
-    motionButton.addEventListener('click', () => {
-      motionPaused = !motionPaused;
-      updateMotionButton();
       requestDraw();
     }, options);
 
@@ -312,7 +299,6 @@
         renderer = createRenderer(gl, pointData);
         canvas.tabIndex = 0;
         status.hidden = true;
-        controls.hidden = false;
         requestDraw();
       } catch (error) {
         console.error('Point-cloud viewer initialization failed:', error);
@@ -325,7 +311,6 @@
       event.preventDefault();
       renderer = undefined;
       canvas.removeAttribute('tabindex');
-      controls.hidden = true;
       status.textContent = 'Restoring the 3D viewer…';
       status.hidden = false;
     }, options);

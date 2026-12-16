@@ -1017,13 +1017,7 @@ function renderHomePage() {
         <div class="cloud-viewer">
           <canvas aria-label="3D point cloud of a simulated mountain highway" aria-describedby="cloud-instructions"></canvas>
           <p class="cloud-status" role="status" hidden></p>
-          <div class="cloud-controls" hidden>
-            <span id="cloud-instructions">
-              <span class="cloud-pointer-hint"><span class="cloud-hover-hint">Move to orbit / </span>Arrow keys</span>
-              <span class="cloud-touch-hint">Drag to rotate</span>
-            </span>
-            <button type="button" data-cloud-motion>Pause motion</button>
-          </div>
+          <p id="cloud-instructions" class="sr-only">Move the pointer, drag, or use the arrow keys to rotate the view. Press Home to reset.</p>
         </div>
       </section>
       <dl class="numbers">
