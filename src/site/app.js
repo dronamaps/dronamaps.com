@@ -1018,7 +1018,6 @@ function renderHomePage() {
           <canvas aria-label="3D point cloud of a simulated mountain highway" aria-describedby="cloud-instructions"></canvas>
           <p class="cloud-status" role="status" hidden></p>
           <div class="cloud-controls" hidden>
-            <span>Simulated terrain</span>
             <span id="cloud-instructions">
               <span class="cloud-pointer-hint"><span class="cloud-hover-hint">Move to orbit / </span>Arrow keys</span>
               <span class="cloud-touch-hint">Drag to rotate</span>
