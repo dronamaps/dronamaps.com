@@ -1006,7 +1006,7 @@ function renderHomePage() {
       <section class="panorama" aria-labelledby="home-title">
         <div class="intro">
           <h1 id="home-title">Corridor-Scale AI<br>for infrastructure<span>.</span></h1>
-          <p>Spatial AI that turns drone imagery into centimeter-accurate 3D maps, so teams can inspect every kilometer of a corridor and track change month over month.</p>
+          <p>DronaMaps combines Spatial AI with centimeter-accurate 3D maps to monitor infrastructure from individual assets to entire regions. Teams can detect pavement cracks across national highway networks, model urban flood risk, and measure terrain changes at mines.</p>
           <div class="actions">
             <a href="${routeOf('dams')}" class="pill">Explore DAMS <i data-lucide="arrow-right"></i></a>
             <a href="https://youtu.be/MCzC_LYAr5M" target="_blank" rel="noopener noreferrer">
