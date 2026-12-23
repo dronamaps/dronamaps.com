@@ -4,7 +4,7 @@
 
 Website of **DronaMaps Private Limited**: Corridor-Scale AI and Spatial AI for infrastructure. It turns drone imagery into 1–5 cm 3D maps and AI analytics for highways, cities, mining, agriculture, disaster management and utilities, and is home to the DAMS platform.
 
-The site is built with [Astro](https://astro.build). Every page is pre-rendered to complete HTML, so search engines and AI assistants can read it without running JavaScript. Interactive parts (tabs, charts, menus, the 3D point cloud) load in the browser on top of that HTML.
+The site is built with [Astro](https://astro.build). Every page is pre-rendered to complete HTML, so search engines and AI assistants can read it without running JavaScript. Interactive parts (tabs, charts, menus, the 3D scenes) load in the browser on top of that HTML.
 
 > **Working with Claude Code?** Read [`CLAUDE.md`](CLAUDE.md) first: it has the conventions and gotchas in short form.
 
@@ -52,7 +52,7 @@ Each page has its own URL, title and description (set in `src/site/pages.js`).
 
 | URL | Page |
 | --- | --- |
-| `/` | Home: hero 3D point cloud, key numbers, capabilities, partners |
+| `/` | Home: scroll-through 3D scene (corridor, key numbers, six verticals), overview, partners |
 | `/platforms/dams/` | DAMS, the Drone Analytics Monitoring System: suites, throughput charts, highway lifecycle, features |
 | `/capabilities/highways/` | Highways & Roads |
 | `/capabilities/urban/` | Urban digital twins, property tax, Smart Cities |
@@ -76,8 +76,9 @@ src/
   site/
     app.js            Page content (data arrays), render functions, ROUTES, UI state and handlers
     pages.js          Per-page <title>, description and breadcrumb name
-    client.js         Browser entry: icons, charts, point cloud, menus
-    point-cloud.js    Procedural 3D point cloud on the home page
+    client.js         Browser entry: icons, charts, 3D world, menus
+    motion.js         Section entrances and card highlights
+    world/            The 3D world: landscapes, drone, shaders, renderer (WebGL2, no library)
     org-jsonld.json   Structured data: Organization, WebSite, DAMS
     text.js           HTML-to-text conversion used by llms-full.txt
   layouts/Base.astro  <head> (meta, Open Graph, JSON-LD), page shell, static form copies
@@ -101,7 +102,7 @@ astro.config.mjs, tailwind.config.cjs, postcss.config.cjs
 `app.js` produces each page as an HTML string. The same functions run in two places:
 
 1. **At build time**, in Node: `Base.astro` calls `renderShell()` for the page being built and writes plain HTML. This is what crawlers and AI assistants read.
-2. **In the browser**, after the page loads: `client.js` attaches icons, charts and the point cloud. Tabs and filters call `renderApp()`, which re-renders the page in place.
+2. **In the browser**, after the page loads: `client.js` attaches icons, charts and the 3D world. Tabs and filters call `renderApp()`, which re-renders the page in place.
 
 What this means when you edit:
 

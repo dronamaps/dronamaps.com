@@ -28,8 +28,9 @@ There is no test suite or linter. Verify changes by building, then checking the 
 | --- | --- |
 | `src/site/app.js` | Page content (data arrays), render functions, `ROUTES`, UI state and handlers |
 | `src/site/pages.js` | Per-page title, meta description and breadcrumb name |
-| `src/site/client.js` | Browser entry: exposes handlers on `window`, hydrates icons, charts, point cloud |
-| `src/site/point-cloud.js` | Procedural 3D point cloud on the home page |
+| `src/site/client.js` | Browser entry: exposes handlers on `window`, hydrates icons and charts, loads the 3D world |
+| `src/site/motion.js` | Section entrances and card highlights |
+| `src/site/world/` | The 3D world behind every page hero and the home page journey (WebGL2, no library) |
 | `src/site/org-jsonld.json` | Organization, WebSite and DAMS structured data |
 | `src/site/text.js` | HTML-to-text conversion for `llms-full.txt` |
 | `src/layouts/Base.astro` | `<head>`, page shell, static Netlify form copies |
@@ -47,9 +48,17 @@ There is no test suite or linter. Verify changes by building, then checking the 
 - `renderApp()` replaces the whole page with `innerHTML`, which discards anything typed into a form. For in-form state, update the DOM directly (see `handleContactSubmit`).
 - Navigate with real links: `<a href="${routeOf(id)}">`. Don't use buttons with JavaScript navigation, because crawlers can't follow them.
 
+## The 3D world
+
+- `chapters.js` is the art direction: light, palette and labels per landscape (`CHAPTERS`), and one camera per page or home section (`VIEWS`). Start here for visual changes.
+- `forms.js` generates the landscapes in a Web Worker (`worker.js`), `drone.js` models the drone, `shaders.js` holds the GLSL, `engine.js` renders and simulates, `mount.js` connects it to the page.
+- One canvas lives for the whole visit. `renderApp()` replaces the HTML, so `mountWorld()` moves the canvas into the new `.world` host. Don't create another canvas.
+- Quality steps down by itself on slow GPUs. Without WebGL2, or with data-saver on, visitors keep a still backdrop (a photo on the home page, a gradient elsewhere). With reduced motion, the scene is a still that only redraws on demand.
+- In `npm run dev`, `__world.advance(seconds)` in the console skips the scene ahead, which helps with screenshots.
+
 ## Common changes
 
-**Add a page:** add it to `ROUTES` and `PAGES`, write a render function and add it to `renderActivePage()`, then link it from the nav or footer and add it to `public/llms.txt`. The sitemap and `llms-full.txt` pick it up automatically.
+**Add a page:** add it to `ROUTES`, `PAGES`, `worldLabels` and `VIEWS`, write a render function and add it to `renderActivePage()`, then link it from the nav or footer and add it to `public/llms.txt`. The sitemap and `llms-full.txt` pick it up automatically.
 
 **Change a form field:** update the form in `renderContactPage()` and the matching hidden copy in `Base.astro`. Netlify only accepts fields it saw in the static copy. The forms are `demo-request`, `dsp-onboarding` and `general-inquiry`; they only work on a Netlify deploy, not locally.
 

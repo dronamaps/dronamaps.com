@@ -896,41 +896,45 @@ function renderDronaMapsLogo(className = 'w-8 h-8') {
   return `<img class="site-mark ${className}" src="/images/dronamaps-mark.png" width="36" height="36" alt="">`;
 }
 
-const pageScenes = {
-  dams: 'dams',
-  'cap-highways': 'road',
-  'cap-mining': 'mining',
-  'cap-urban': 'urban',
-  'cap-pipeline': 'pipeline',
-  'cap-agriculture': 'agriculture',
-  'cap-disaster': 'disaster',
-  technology: 'workstation',
-  'case-studies': 'urban',
-  about: 'capture',
-  careers: 'technology',
-  contact: 'dams',
-};
+// The live 3D host. The canvas is added by src/site/world/mount.js; until then, and without WebGL,
+// visitors see the CSS backdrop behind it.
+function renderWorld({ view, label, rail = '' }) {
+  return `
+    <div class="world" data-view="${view}" data-label="${label}">
+      ${rail}
+      <p class="world-status" role="status" hidden></p>
+      <div class="world-controls">
+        <span class="world-note">Simulated terrain</span>
+        <span id="world-hint">
+          <span class="world-mouse">${view === 'technology' || view === 'careers' ? 'Move to look around.' : 'Move to fly the drone.'} Click to ping. Drag to orbit.</span>
+          <span class="world-touch">Tap to ping. Swipe sideways to orbit.</span>
+        </span>
+        <button type="button" data-world-motion>Pause motion</button>
+      </div>
+    </div>
+  `;
+}
 
-const sceneDescriptions = {
-  dams: 'Drone survey and road surface reconstruction',
-  road: 'Highway interchange rendered as a 3D point cloud',
-  urban: 'Building footprints and reconstructed city blocks',
-  mining: 'Mine contours and stockpile surface mesh',
-  agriculture: 'Orchard survey with vegetation health overlay',
-  disaster: 'Simulated flooding over an elevation model',
-  pipeline: 'Utility alignment along a surveyed road',
-  workstation: 'Mapping team reviewing aerial imagery on a workstation',
-  technology: 'Survey engineer reviewing a 3D city model',
-  capture: 'Survey camera and its ground footprint',
+const worldLabels = {
+  dams: 'Interactive 3D view of a simulated mountain highway being scanned by a survey drone',
+  'cap-highways': 'Interactive 3D view of a simulated mountain highway, viaduct and river',
+  'cap-urban': 'Interactive 3D view of a simulated waterfront city at dusk',
+  'cap-mining': 'Interactive 3D view of a simulated open-pit mine with benches and a haul road',
+  'cap-agriculture': 'Interactive 3D view of simulated farmland coloured by crop health',
+  'cap-disaster': 'Interactive 3D view of a simulated river town with rising flood water',
+  'cap-pipeline': 'Interactive 3D view of a simulated pipeline, pumping station and power line',
+  technology: 'Interactive 3D model of a survey drone scanning simulated terrain',
+  'case-studies': 'Interactive 3D view of a simulated city seen from above',
+  about: 'Interactive 3D view of a simulated highway corridor from high altitude',
+  careers: 'Interactive 3D model of a survey drone following a simulated pipeline',
+  contact: 'Interactive 3D view of a simulated waterfront city and bridge',
 };
 
 function renderPageHero(innerHtml) {
-  const scene = pageScenes[state.currentPage];
-  const base = scene === 'workstation' ? '/images/workstation' : `/images/survey-${scene}`;
+  const page = state.currentPage;
   return `
-    <section class="page-hero">
-      <img class="scene-image" src="${base}.webp" srcset="${base}-960.webp 960w, ${base}.webp 1920w"
-           sizes="100vw" fetchpriority="high" decoding="async" alt="${sceneDescriptions[scene]}">
+    <section class="page-hero world-root">
+      ${renderWorld({ view: viewOf(page), label: worldLabels[page] })}
       ${innerHtml}
     </section>
   `;
@@ -972,6 +976,9 @@ function renderSectionHeader({ eyebrow, title, subtitle, align = 'left' }) {
   `;
 }
 
+// Capability page id -> 3D view name and home page anchor.
+const viewOf = (id) => id.replace('cap-', '');
+
 function renderHomePage() {
   const problemCards = [
     {
@@ -1003,35 +1010,51 @@ function renderHomePage() {
   ];
   return `
     <div class="landing">
-      <section class="panorama" aria-labelledby="home-title">
-        <div class="intro">
-          <h1 id="home-title">Corridor-Scale AI<br>for infrastructure<span>.</span></h1>
-          <p>Spatial AI that turns drone imagery into centimeter-accurate 3D maps, so teams can inspect every kilometer of a corridor and track change month over month.</p>
-          <div class="actions">
-            <a href="${routeOf('dams')}" class="pill">Explore DAMS <i data-lucide="arrow-right"></i></a>
-            <a href="https://youtu.be/MCzC_LYAr5M" target="_blank" rel="noopener noreferrer">
-              <span class="play"><i data-lucide="play"></i></span> Watch overview
-            </a>
+      <div class="journey world-root">
+        ${renderWorld({
+          view: 'home',
+          label: 'Interactive 3D scene: a survey drone scans simulated landscapes, from a mountain highway to a city, mine, farmland, flooded town and pipeline',
+          rail: `
+            <nav class="world-rail" aria-label="Verticals">
+              ${CAPABILITIES_MENU.map((cap) => `<a href="#${viewOf(cap.id)}">${cap.title}</a>`).join('')}
+            </nav>`,
+        })}
+        <div class="steps">
+        <section class="step step-hero" id="top" data-view="home" data-chapter="corridor" aria-labelledby="home-title">
+          <div class="intro">
+            <h1 id="home-title">Corridor-Scale AI<br>for infrastructure<span>.</span></h1>
+            <p>Spatial AI that turns drone imagery into centimeter-accurate 3D maps, so teams can inspect every kilometer of a corridor and track change month over month.</p>
+            <div class="actions">
+              <a href="${routeOf('dams')}" class="pill">Explore DAMS <i data-lucide="arrow-right"></i></a>
+              <a href="https://youtu.be/MCzC_LYAr5M" target="_blank" rel="noopener noreferrer">
+                <span class="play"><i data-lucide="play"></i></span> Watch overview
+              </a>
+            </div>
           </div>
-        </div>
-        <div class="cloud-viewer">
-          <canvas aria-label="3D point cloud of a simulated mountain highway" aria-describedby="cloud-instructions"></canvas>
-          <p class="cloud-status" role="status" hidden></p>
-          <div class="cloud-controls" hidden>
-            <span>Simulated terrain</span>
-            <span id="cloud-instructions">
-              <span class="cloud-pointer-hint"><span class="cloud-hover-hint">Move to orbit / </span>Arrow keys</span>
-              <span class="cloud-touch-hint">Drag to rotate</span>
-            </span>
-            <button type="button" data-cloud-motion>Pause motion</button>
+        </section>
+        <section class="step step-scale" id="scale" data-view="scale" data-chapter="corridor" aria-labelledby="scale-title">
+          <div class="step-copy">
+            <h2 id="scale-title">Geospatial AI Across Six Core Verticals</h2>
+            <p>Select any vertical to explore dedicated 3D mapping workflows, AI analytics, and national deployments.</p>
           </div>
-        </div>
-      </section>
-      <dl class="numbers">
-        ${stats.map(([value, unit, label]) => `
-          <div><dt>${label}</dt><dd>${value}<small>${unit}</small></dd></div>
+          <dl class="numbers">
+            ${stats.map(([value, unit, label]) => `
+              <div><dt>${label}</dt><dd>${value}<small>${unit}</small></dd></div>
+            `).join('')}
+          </dl>
+        </section>
+        ${CAPABILITIES_MENU.map((cap) => `
+          <section class="step step-vertical" id="${viewOf(cap.id)}" data-view="${viewOf(cap.id)}" data-chapter="${viewOf(cap.id) === 'highways' ? 'corridor' : viewOf(cap.id)}" aria-labelledby="${viewOf(cap.id)}-title">
+            <div class="step-copy">
+              <h3 id="${viewOf(cap.id)}-title">${cap.title}</h3>
+              <p>${cap.shortDesc}</p>
+              <p class="step-stat">${cap.stat}</p>
+              <a href="${routeOf(cap.id)}" class="pill">Explore ${cap.title} <i data-lucide="arrow-right"></i></a>
+            </div>
+          </section>
         `).join('')}
-      </dl>
+        </div>
+      </div>
       <section class="feature">
         <div>
           <p class="overline">Executive overview</p>
@@ -1072,45 +1095,6 @@ function renderHomePage() {
             `
               )
               .join('')}
-          </div>
-        </div>
-      </section>
-
-      <!-- CORE CAPABILITIES BENTO GRID -->
-      <section class="py-16 sm:py-24 bg-[#14171C] border-b border-[#2A2F38]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          ${renderSectionHeader({
-            eyebrow: 'Multi-Sector Capabilities',
-            title: 'Geospatial AI Across Six Core Verticals',
-            subtitle:
-              'Select any vertical to explore dedicated 3D mapping workflows, AI analytics, and national deployments.',
-          })}
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            ${CAPABILITIES_MENU.map(
-              (cap, idx) => `
-              <a href="${routeOf(cap.id)}"
-                class="group block text-left rounded-2xl bg-[#1C2026] border border-[#2A2F38] hover:border-[#347bf1]/70 p-6 transition-all hover:-translate-y-0.5 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-5">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#2563EB]/20 to-[#347bf1]/20 border border-[#155ae5]/40 flex items-center justify-center group-hover:from-[#2563EB] group-hover:to-[#347bf1] transition-all">
-                      <i data-lucide="${cap.icon}" class="w-5 h-5 text-[#93C5FD] group-hover:text-white transition-colors"></i>
-                    </div>
-                    <span class="font-mono text-xs text-[#94A3B8]">0${idx + 1}</span>
-                  </div>
-                  <h3 class="text-xl font-bold text-white group-hover:text-[#93C5FD] transition-colors">
-                    ${cap.title}
-                  </h3>
-                  <p class="mt-2 text-sm text-[#94A3B8] leading-relaxed">${cap.shortDesc}</p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-[#2A2F38] flex items-center justify-between">
-                  <span class="text-xs font-mono font-semibold text-[#CBD5E1]">${cap.stat}</span>
-                  <span class="inline-flex items-center gap-1 text-xs font-bold text-[#93C5FD] group-hover:translate-x-1 transition-transform">
-                    Explore <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                  </span>
-                </div>
-              </a>
-            `
-            ).join('')}
           </div>
         </div>
       </section>
@@ -3156,8 +3140,6 @@ function renderActivePage() {
   }
 }
 
-let disposePointCloud;
-
 // Pure HTML for the whole page (header, main, footer). Used at build time and in the browser.
 export function renderShell() {
   const isCapabilityActive = state.currentPage.startsWith('cap-');
@@ -3482,13 +3464,12 @@ export function renderShell() {
 // Browser only: re-render after an interaction (tabs, filters, menus) and re-attach widgets.
 export function renderApp() {
   const appEl = document.getElementById('app');
-  disposePointCloud?.();
   appEl.innerHTML = renderShell();
   hydrate(appEl);
 }
 
 export function hydrate(appEl) {
-  disposePointCloud = window.mountPointCloud?.(appEl.querySelector('.cloud-viewer'));
+  window.mountWorld?.(appEl);
 
   try {
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
