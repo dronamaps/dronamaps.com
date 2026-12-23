@@ -60,6 +60,20 @@ body header [class*="text-[#93C5FD]"], body footer [class*="text-[#93C5FD]"] { c
   z-index: -1;
   background: linear-gradient(90deg, #080f1bf5, #070e1abd 37%, transparent 76%);
 }
+/* Pages with the live 3D scene, wiped in over a dark backdrop once it is running */
+.page-hero.world-root { min-height: clamp(560px, 86vh, 940px); }
+.page-hero > .world { position: absolute; inset: 0; }
+.page-hero.world-root::after { z-index: 0; pointer-events: none; background: linear-gradient(90deg, #060a13eb, #060a13b0 30%, #060a1340 50%, transparent 66%), linear-gradient(0deg, #060a13a6, transparent 24%); }
+.page-hero.world-root > div.max-w-7xl { position: relative; z-index: 1; pointer-events: none; text-shadow: 0 0 28px #060a13; }
+.page-hero.world-root > div.max-w-7xl :is(a, button) { pointer-events: auto; }
+.page-hero > .world > .world-canvas { clip-path: inset(0 100% 0 0); }
+.page-hero.is-live > .world > .world-canvas { clip-path: inset(0); transition: clip-path 1.8s cubic-bezier(.6,.05,.2,1); }
+/* The scan line that leads the wipe */
+.page-hero > .world::before { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 2px; opacity: 0; background: #d8ecff; box-shadow: 0 0 18px 4px #4da3ff, 0 0 90px 24px #2f7dff88; pointer-events: none; }
+.page-hero.is-live > .world::before { animation: scan-wipe 1.8s cubic-bezier(.6,.05,.2,1) both, scan-glow 1.8s linear both; }
+@keyframes scan-wipe { from { transform: none; } to { transform: translateX(100vw); } }
+@keyframes scan-glow { 0%, 100% { opacity: 0; } 8%, 88% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .page-hero.is-live > .world > .world-canvas { transition: none; } .page-hero.is-live > .world::before { animation: none; } }
 .page-hero > div.max-w-7xl {
   max-width: none;
   width: 100%;
@@ -166,6 +180,10 @@ main .py-16 :is(h2, h3, p, li) { overflow-wrap: anywhere; }
     background: linear-gradient(180deg, #090b1000 0%, #090b1080 38%, #090b10cc 68%, #090b10f2 100%);
   }
   .page-hero > div.max-w-7xl { padding-block: 150px 40px; }
+  /* Phones: the 3D scene fills the hero and the text sits at the bottom. */
+  .page-hero.world-root { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; min-height: 88svh; }
+  .page-hero.world-root::after { background: linear-gradient(0deg, #060a13f5 0%, #060a13d9 34%, transparent 62%); }
+  .page-hero.world-root > div.max-w-7xl { padding-block: 0 92px; margin-top: -14px; width: 100%; }
   .page-hero > div > div:first-child { max-width: none; }
   .page-hero h1 { font-size: clamp(34px, 9.6vw, 52px); }
   .page-hero p { margin-top: 16px; }
