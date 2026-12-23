@@ -1,6 +1,6 @@
 // Convert rendered page HTML into readable Markdown-ish text for llms-full.txt.
 const NOISE = new Set([
-  'Explore', 'Explore DAMS', 'Watch overview', 'Simulated terrain', 'Move to fly the drone. Click to ping. Drag to orbit.',
+  'Explore', 'Explore DAMS', 'Watch overview', 'Move to fly the drone. Click to ping. Drag to orbit.',
   'Move to look around. Click to ping. Drag to orbit.',
   'Tap to ping. Swipe sideways to orbit.',
   'Pause motion', 'View case studies', 'Schedule DAMS Walkthrough', '-', 'Watch on YouTube ↗', 'Send Another Inquiry',
