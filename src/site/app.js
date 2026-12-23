@@ -904,7 +904,6 @@ function renderWorld({ view, label, rail = '' }) {
       ${rail}
       <p class="world-status" role="status" hidden></p>
       <div class="world-controls">
-        <span class="world-note">Simulated terrain</span>
         <span id="world-hint">
           <span class="world-mouse">${view === 'technology' || view === 'careers' ? 'Move to look around.' : 'Move to fly the drone.'} Click to ping. Drag to orbit.</span>
           <span class="world-touch">Tap to ping. Swipe sideways to orbit.</span>
@@ -923,7 +922,7 @@ const worldLabels = {
   'cap-agriculture': 'Interactive 3D view of simulated farmland coloured by crop health',
   'cap-disaster': 'Interactive 3D view of a simulated river town with rising flood water',
   'cap-pipeline': 'Interactive 3D view of a simulated pipeline, pumping station and power line',
-  technology: 'Interactive 3D model of a survey drone scanning simulated terrain',
+  technology: 'Interactive 3D model of a survey drone scanning a mountain highway',
   'case-studies': 'Interactive 3D view of a simulated city seen from above',
   about: 'Interactive 3D view of a simulated highway corridor from high altitude',
   careers: 'Interactive 3D model of a survey drone following a simulated pipeline',
