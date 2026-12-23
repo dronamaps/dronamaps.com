@@ -1,0 +1,90 @@
+---
+// One HTML document per route. The page body is pre-rendered at build time by the same
+// render functions the browser uses, so crawlers and visitors get identical, complete HTML.
+import '../styles/site.css';
+import orgGraph from '../site/org-jsonld.json';
+import { state, renderShell, ROUTES } from '../site/app.js';
+import { PAGES } from '../site/pages.js';
+
+interface Props { pageId: string }
+const { pageId } = Astro.props;
+const meta = PAGES[pageId];
+const url = new URL(ROUTES[pageId], Astro.site).href;
+
+state.currentPage = pageId;
+const body = renderShell();
+
+const breadcrumbs = pageId === 'home' ? null : {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: Astro.site.href },
+    { '@type': 'ListItem', position: 2, name: meta.crumb, item: url },
+  ],
+};
+---
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>{meta.title}</title>
+  <meta name="description" content={meta.description} />
+  <link rel="canonical" href={url} />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0D0F12" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DronaMaps" />
+  <meta property="og:title" content={meta.title} />
+  <meta property="og:description" content={meta.description} />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content="https://dronamaps.com/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={meta.title} />
+  <meta name="twitter:description" content={meta.description} />
+  <meta name="twitter:image" content="https://dronamaps.com/images/og-image.jpg" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/pages.css" />
+
+  <script is:inline src="https://unpkg.com/lucide@0.378.0/dist/umd/lucide.min.js" defer></script>
+  {pageId === 'dams' && <script is:inline src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>}
+
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(orgGraph)} />
+  {breadcrumbs && <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />}
+</head>
+<body data-page={pageId} class="min-h-screen bg-[#0D0F12] text-white font-sans antialiased flex flex-col selection:bg-[#155ae5] selection:text-white">
+  <div id="app" class="min-h-screen flex flex-col" set:html={body} />
+
+  <!-- Static copies of the contact forms so Netlify Forms detects them at deploy time. -->
+  {pageId === 'contact' && (
+    <div hidden aria-hidden="true">
+      <form name="demo-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
+        <input name="bot-field" /><input name="name" /><input name="organization" /><input name="capability" /><input name="project_scale" /><input name="email" /><input name="phone" /><textarea name="message"></textarea>
+      </form>
+      <form name="dsp-onboarding" data-netlify="true" netlify-honeypot="bot-field" hidden>
+        <input name="bot-field" /><input name="company" /><input name="dgca_status" /><input name="fleet_size" /><input name="operating_states" /><input name="email" /><input name="phone" />
+      </form>
+      <form name="general-inquiry" data-netlify="true" netlify-honeypot="bot-field" hidden>
+        <input name="bot-field" /><input name="name" /><input name="email" /><input name="inquiry_type" /><textarea name="message"></textarea>
+      </form>
+    </div>
+  )}
+
+  <script>
+    import '../site/client.js';
+  </script>
+</body>
+</html>

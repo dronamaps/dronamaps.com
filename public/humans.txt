@@ -1,0 +1,9 @@
+/* TEAM */
+Company: DronaMaps Private Limited
+Contact: info@dronamaps.com
+Location: New Delhi and Indore, India
+
+/* SITE */
+Language: English
+Standards: HTML5, CSS3
+Components: Tailwind CSS, Lucide icons, Chart.js
